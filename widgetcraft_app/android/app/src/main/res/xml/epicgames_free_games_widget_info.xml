@@ -1,0 +1,8 @@
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="140dp"
+    android:minHeight="140dp"
+    android:resizeMode="horizontal|vertical"
+    android:updatePeriodMillis="1800000"
+    android:label="@string/minecraft_widget_label"
+    android:previewImage="@drawable/widgets_minecraft_background_0">
+</appwidget-provider>

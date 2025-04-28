@@ -13,13 +13,25 @@ pluginManagement {
         google()
         mavenCentral()
         gradlePluginPortal()
+        maven(url = uri("https://jitpack.io"))
     }
 }
+
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven(url = uri("https://jitpack.io"))
+    }
+}
+
 
 plugins {
     id("dev.flutter.flutter-plugin-loader") version "1.0.0"
     id("com.android.application") version "8.7.0" apply false
-    id("org.jetbrains.kotlin.android") version "1.8.22" apply false
+    id("org.jetbrains.kotlin.android") version "2.1.20" apply false
+    id("com.google.protobuf") version "0.9.5" apply false
+
 }
 
 include(":app")

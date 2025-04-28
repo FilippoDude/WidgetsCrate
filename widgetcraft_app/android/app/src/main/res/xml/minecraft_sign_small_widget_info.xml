@@ -1,0 +1,6 @@
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:resizeMode="horizontal|vertical"
+    android:updatePeriodMillis="1800000"
+    android:label="@string/minecraft_sign_widget_label"
+    android:previewImage="@drawable/widgets_minecraft_sign_background_0">
+</appwidget-provider>

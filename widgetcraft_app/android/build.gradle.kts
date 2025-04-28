@@ -1,7 +1,12 @@
+plugins {
+    kotlin("plugin.serialization") version "2.1.20" apply false
+}
 allprojects {
     repositories {
         google()
+        gradlePluginPortal()
         mavenCentral()
+        maven(url = uri("https://jitpack.io"))
     }
 }
 

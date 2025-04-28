@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+option java_package = "com.example.widgetcraft_app.widgets.minecraft_time"; // change only this
+option java_outer_classname = "WidgetStateProto";
+
+message MinecraftTimeWidgetState {
+  bool initialized = 1;
+  bool loading = 2;
+  bool deactivated = 3;
+  int32 background_id = 4;
+}

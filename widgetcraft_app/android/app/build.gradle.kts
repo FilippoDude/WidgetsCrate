@@ -1,14 +1,22 @@
 plugins {
     id("com.android.application")
     id("kotlin-android")
+    id("com.google.protobuf")
+    kotlin("plugin.serialization")
+    id("org.jetbrains.kotlin.plugin.compose") version "2.1.20"
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+
 }
 
 android {
     namespace = "com.example.widgetcraft_app"
     compileSdk = flutter.compileSdkVersion
-    ndkVersion = flutter.ndkVersion
+    ndkVersion = "29.0.13113456"
+
+    composeOptions {
+        kotlinCompilerExtensionVersion = "1.4.8" // Use a version compatible with Kotlin 1.8.x
+    }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
@@ -29,12 +37,58 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
+    buildFeatures {
+        compose = true // Enable Jetpack Compose support
+    }
 
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
+
+            isMinifyEnabled = false
+            isShrinkResources = false
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+    }
+
+}
+
+dependencies {
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.8.0")
+
+    implementation("androidx.glance:glance-appwidget:1.1.1")
+    implementation("androidx.datastore:datastore-core-android:1.1.4")
+    implementation("com.google.protobuf:protobuf-javalite:3.18.0")
+
+    implementation("com.squareup.okhttp3:okhttp:4.9.2")
+    implementation("com.squareup.okhttp3:logging-interceptor:4.9.2")
+    implementation("com.squareup.moshi:moshi-kotlin:1.12.0")
+    implementation("androidx.compose.ui:ui-android:1.7.8")
+    implementation("androidx.compose.foundation:foundation-android:1.7.8")
+    implementation("androidx.compose.material3:material3-android:1.3.1")
+    
+    implementation("androidx.datastore:datastore-preferences:1.1.0")
+    implementation("androidx.work:work-runtime-ktx:2.7.1")
+
+    implementation("androidx.compose.compiler:compiler:1.5.10")
+
+}
+protobuf {
+    protoc {
+        artifact = "com.google.protobuf:protoc:3.21.7"
+    }
+    generateProtoTasks {
+        all().forEach { task ->
+            task.builtins {
+                create("java") {
+                    option("lite")
+                }
+            }
         }
     }
 }

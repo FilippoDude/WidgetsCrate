@@ -1,0 +1,28 @@
+package com.example.widgetcraft_app.widgets.minecraft_time.widget1
+
+import android.appwidget.AppWidgetManager
+import android.content.Context
+import androidx.glance.appwidget.GlanceAppWidget
+import androidx.glance.appwidget.GlanceAppWidgetReceiver
+import com.example.widgetcraft_app.widgets.base.widget1.BaseWidget1Receiver
+import com.example.widgetcraft_app.widgets.minecraft_time.WidgetData
+import com.example.widgetcraft_app.widgets.minecraft_time.getDefaultDatastore
+import com.example.widgetcraft_app.widgets.minecraft_time.scheduledWorker.WidgetUpdateWorker
+
+class Widget1Receiver : GlanceAppWidgetReceiver() {
+    override fun onEnabled(context: Context) {
+        super.onEnabled(context)
+    }
+    override fun onDeleted(context: Context, appWidgetIds: IntArray) {
+        super.onDeleted(context, appWidgetIds)
+        BaseWidget1Receiver.onDeleted(context,appWidgetIds,WidgetData.DATASTORE_FILE_IDENTIFIER)
+    }
+    override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
+        super.onUpdate(context, appWidgetManager, appWidgetIds)
+        BaseWidget1Receiver.onUpdate(context, WidgetData.DATASTORE_FILE_IDENTIFIER, WidgetUpdateWorker::class.java, Widget1::class.java, Widget1().stateDefinition, ::getDefaultDatastore)
+    }
+    override val glanceAppWidget: GlanceAppWidget
+        get() = Widget1()
+
+
+}
