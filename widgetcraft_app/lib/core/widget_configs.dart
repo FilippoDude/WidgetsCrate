@@ -63,7 +63,7 @@ class MinecraftServerFetcherWidget implements WidgetBase {
   final String previewImagePath = "assets/images/widgets_minecraft_preview.png";
   @override
   // UPDATE ON ANDROID
-  final MethodChannel channel = MethodChannel('com.example.widgetcraft_app.widgets/minecraft_server_fetcher');
+  final MethodChannel channel = MethodChannel('com.filippodude.widgets_crate.widgets/minecraft_server_fetcher');
   @override 
   Enum get subtype => MinecraftWidgetSubtype.serverFetcher;
   
@@ -97,7 +97,7 @@ class MinecraftTimeWidget implements WidgetBase {
   final String previewImagePath = "assets/images/widgets_minecraft_time_preview.png";
   @override
   // UPDATE ON ANDROID
-  final MethodChannel channel = MethodChannel('com.example.widgetcraft_app.widgets/minecraft_time');
+  final MethodChannel channel = MethodChannel('com.filippodude.widgets_crate.widgets/minecraft_time');
   @override 
   Enum get subtype => MinecraftWidgetSubtype.time;
   
@@ -132,7 +132,7 @@ class MinecraftSignWidget implements WidgetBase {
   final String previewImagePath = "assets/images/widgets_minecraft_sign_preview.png";
   @override
   // UPDATE ON ANDROID
-  final MethodChannel channel = MethodChannel('com.example.widgetcraft_app.widgets/minecraft_sign');
+  final MethodChannel channel = MethodChannel('com.filippodude.widgets_crate.widgets/minecraft_sign');
   @override 
   Enum get subtype => MinecraftWidgetSubtype.time;
   
