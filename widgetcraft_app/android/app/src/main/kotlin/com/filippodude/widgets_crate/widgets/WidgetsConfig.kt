@@ -46,5 +46,14 @@ data class MinecraftSignWidgetState(
     val rowsNumber: Int
 ): InnerState
 
+@Serializable
+data class GeneralPollWidgetState(
+    val backgroundId: Int,
+    val currentPollId: String,
+    val votedOptionOnCurrent: Int,
+    val votingPage: Boolean
+
+): InnerState
+
 
 

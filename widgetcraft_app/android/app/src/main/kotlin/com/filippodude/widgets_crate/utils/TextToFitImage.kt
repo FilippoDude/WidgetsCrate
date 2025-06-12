@@ -19,22 +19,20 @@ object TextToFitBitmapProvider {
         targetHeightDp: Float,
         textColor: Int = Color.WHITE,
         bgColor: Int = Color.TRANSPARENT,
-        shadowColor: Int = Color.BLACK, // Shadow color (default is black)
-        shadowRadius: Float = 10f, // Shadow radius
-        shadowDx: Float = 5f, // Shadow X offset
-        shadowDy: Float = 5f // Shadow Y offset
+        shadowColor: Int = Color.BLACK,
+        shadowRadius: Float = 10f,
+        shadowDx: Float = 5f,
+        shadowDy: Float = 5f
     ): ImageProvider {
-        // Convert dp to pixels
         val metrics = context.resources.displayMetrics
         val targetWidthPx = targetWidthDp * metrics.density
         val targetHeightPx = targetHeightDp * metrics.density
 
-        val padding = 10f
-        var textSize = 100f // Start with a large font size
+        val padding = 2f
+        var textSize = 100f
         val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = textColor
             typeface = ResourcesCompat.getFont(context, fontResId)
-            // Apply shadow to the paint
             setShadowLayer(shadowRadius, shadowDx, shadowDy, shadowColor)
         }
 
@@ -43,55 +41,67 @@ object TextToFitBitmapProvider {
 
         while (textSize > 10f && !isFit) {
             paint.textSize = textSize
-
             lines.clear()
 
-            // Word wrapping logic
-            var currentLine = ""
-            var currentLineWidth = 0f
-
             val words = text.split(" ")
+            var currentLine = ""
+
             for (word in words) {
-                val wordWidth = paint.measureText(word + " ")
-                if (currentLineWidth + wordWidth > targetWidthPx - padding * 2) {
-                    lines.add(currentLine.trim())  // Add the current line to the list
-                    currentLine = "$word "         // Start a new line with the word
-                    currentLineWidth = wordWidth  // Reset width for the new line
+                val withWord = if (currentLine.isEmpty()) word else "$currentLine $word"
+                val lineWidth = paint.measureText(withWord)
+
+                if (lineWidth + padding * 2 > targetWidthPx) {
+                    // If word itself is too long, hard break it
+                    if (currentLine.isEmpty()) {
+                        // Break the word letter by letter
+                        var splitWord = ""
+                        for (char in word) {
+                            val testLine = splitWord + char
+                            if (paint.measureText(testLine) + padding * 2 > targetWidthPx) {
+                                lines.add(splitWord)
+                                splitWord = "$char"
+                            } else {
+                                splitWord += char
+                            }
+                        }
+                        if (splitWord.isNotEmpty()) lines.add(splitWord)
+                        currentLine = ""
+                    } else {
+                        lines.add(currentLine)
+                        currentLine = word
+                    }
                 } else {
-                    currentLine += "$word "       // Add the word to the current line
-                    currentLineWidth += wordWidth
+                    currentLine = withWord
                 }
             }
-            if (currentLine.isNotEmpty()) lines.add(currentLine.trim())  // Add any remaining text to lines
 
-            // Calculate total height for the wrapped lines
+            if (currentLine.isNotEmpty()) lines.add(currentLine)
+
             val lineHeight = paint.fontMetrics.descent - paint.fontMetrics.ascent
-            val totalHeight = (lineHeight * lines.size) + padding * 2
+            val totalHeight = lineHeight * lines.size + padding * 2
 
-            if (totalHeight <= targetHeightPx && paint.measureText(lines.maxOf { it }) + padding * 2 <= targetWidthPx) {
+            if (totalHeight <= targetHeightPx) {
                 isFit = true
             } else {
                 textSize -= 1f
             }
         }
 
-        // Now create the bitmap with the final text size and layout
         val lineHeight = paint.fontMetrics.descent - paint.fontMetrics.ascent
-        val finalWidth = (paint.measureText(lines.maxOf { it }) + padding * 2).toInt()  // Corrected
+        val finalWidth = (lines.maxOfOrNull { paint.measureText(it) } ?: 0f + padding * 2).toInt()
         val finalHeight = (lineHeight * lines.size + padding * 2).toInt()
 
         val bitmap = Bitmap.createBitmap(finalWidth, finalHeight, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
         canvas.drawColor(bgColor)
 
-        // Draw each line of text on the canvas
         var yPos = padding - paint.fontMetrics.ascent
         for (line in lines) {
-            // Draw shadowed text first
-            paint.color = Color.BLACK // Draw the shadow in black (you can change this if needed)
+            // Shadow
+            paint.color = Color.BLACK
             canvas.drawText(line, padding + shadowDx, yPos + shadowDy, paint)
 
-            // Now draw the actual text
+            // Main text
             paint.color = textColor
             canvas.drawText(line, padding, yPos, paint)
 

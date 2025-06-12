@@ -8,6 +8,8 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose") version "2.1.20"
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+    id("com.google.gms.google-services")
+
 
 }
 val keystoreProperties = Properties()
@@ -39,7 +41,7 @@ android {
         applicationId = "com.filippodude.widgets_crate"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
+        minSdk = 23
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
@@ -91,6 +93,13 @@ dependencies {
     implementation("androidx.work:work-runtime-ktx:2.7.1")
 
     implementation("androidx.compose.compiler:compiler:1.5.10")
+
+
+    implementation(platform("com.google.firebase:firebase-bom:33.15.0"))
+
+    implementation("com.google.firebase:firebase-analytics")
+    implementation("com.google.firebase:firebase-auth")
+    implementation("com.google.firebase:firebase-firestore")
 
 }
 protobuf {

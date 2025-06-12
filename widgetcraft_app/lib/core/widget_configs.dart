@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:widgetcraft_app/core/widget_options_pages/generalPollPage.dart';
 import 'package:widgetcraft_app/core/widget_options_pages/minecraftServerFetcherPage.dart';
 import 'package:widgetcraft_app/core/widget_options_pages/minecraftSignPage.dart';
 import 'package:widgetcraft_app/core/widget_options_pages/minecraftTimePage.dart';
@@ -42,7 +43,7 @@ abstract class WidgetBase{
   Widget getOptionsPage({int? widgetId});
 }
 
-enum WidgetType {minecraft}
+enum WidgetType {minecraft, general}
 
 // MINECRAFT WIDGETS
 enum MinecraftWidgetSubtype {serverFetcher, sign, time}
@@ -155,6 +156,40 @@ class MinecraftSignWidget implements WidgetBase {
   MinecraftSignWidget();
 }
 
+// GENERAL WIDGETS
+enum GeneralWidgetSubtype {poll}
+
+// Poll widget
+class GeneralPollChannelKeys{
+  final String backgroundId;
+  GeneralPollChannelKeys({required this.backgroundId});
+}
+
+class GeneralPollWidget implements WidgetBase {
+  @override
+  final String title = "Poll Widget";
+  @override
+  final String previewImagePath = "assets/images/widgets_minecraft_sign_preview.png";
+  @override
+  // UPDATE ON ANDROID
+  final MethodChannel channel = MethodChannel('com.filippodude.widgets_crate.widgets/poll');
+  @override 
+  Enum get subtype => GeneralWidgetSubtype.poll;
+  
+  GeneralPollChannelKeys channelKeys = GeneralPollChannelKeys(
+    backgroundId: "background_id",
+  );
+
+  final List<String> backgrounds = [
+    "assets/images/widgets_minecraft_sign_background_0.png",
+  ];
+
+  @override
+  Widget getOptionsPage({int? widgetId}){return GeneralPollWidgetPage(widgetId: widgetId, widgetInstance: this);}
+  GeneralPollWidget();
+}
+
+
 // Wrapper class that provides additional info about the class
 class WidgetInfo {
   final WidgetType type;
@@ -181,4 +216,9 @@ final List<WidgetInfo> availableWidgets = [
     type: WidgetType.minecraft,
     widgetInstance: MinecraftSignWidget()
   ),
+
+  WidgetInfo(
+    type: WidgetType.general, 
+    widgetInstance: GeneralPollWidget()
+    )
 ];

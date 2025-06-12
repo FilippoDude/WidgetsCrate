@@ -3,4 +3,5 @@
     <string name="minecraft_widget_label">Minecraft widget</string>
     <string name="minecraft_sign_widget_label">Minecraft Sign widget</string>
     <string name="minecraft_time_widget_label">Minecraft Time widget</string>
+    <string name="general_poll_widget_label">Poll widget</string>
 </resources>

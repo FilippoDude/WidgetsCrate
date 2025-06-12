@@ -61,6 +61,14 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/minecraft_time_small_widget_info" />
         </receiver>
 
+        <!-- General Poll widget -->
+        <receiver android:name=".widgets.general_poll.widget1.Widget1Receiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/general_poll_small_widget_info" />
+        </receiver>
+
 
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
