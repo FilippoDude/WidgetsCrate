@@ -25,7 +25,9 @@ object WidgetData{
             backgroundId = 0,
             currentPollId = "",
             votedOptionOnCurrent = -1,
-            votingPage = false
+            votingPage = false,
+            firstAnswerPercentage = -1,
+            secondAnswerPercentage = -1
         )
     )
 

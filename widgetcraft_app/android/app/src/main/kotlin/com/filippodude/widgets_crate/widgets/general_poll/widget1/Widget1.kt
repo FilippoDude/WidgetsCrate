@@ -95,74 +95,110 @@ class Widget1 : GlanceAppWidget() {
                     contentDescription = "Question"
                   )
                 }
-
-              Column(
-                modifier = if(size.height < 190.dp) (if(innerState.votingPage) GlanceModifier.fillMaxSize() else GlanceModifier.height(0.dp)) else GlanceModifier.fillMaxSize().background(
-                    RoundedGradientImage.createRoundedGradientImage(
-                      context,
-                      size.width.value,
-                      size.height.value - 140.dp.value,
-                      0xFFF6F7FB.toInt(),
-                      0xFFD5E5E8.toInt(),
-                      20f,
-                    )
-                ),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalAlignment = Alignment.CenterVertically
-
-              ) {
-                // FIRST BUTTON
-                Box(modifier = GlanceModifier.padding(bottom = 6.dp)) {
-                  Row(
-                    modifier = GlanceModifier
-                      .width(size.width * 11 / 12)
-                      .height(40.dp)
-                      .background(
-                        RoundedGradientImage.createRoundedGradientImage(
-                          context,
-                          (size.width * 11 / 12).value,
-                          40.dp.value,
-                          0x00000000.toInt(),
-                          0x00000000.toInt(),
-                          120f,
-                          borderWidth = 2f,
-                          borderColor = 0xFFA9A9A9.toInt()
-                        )
-                      ),
-                    verticalAlignment = Alignment.CenterVertically
-                  ) {
-                    Image(
-                      modifier = GlanceModifier.padding(start = 12.dp),
-                      provider = TextToFitBitmapProvider.fromText(
-                        context = context,
-                        text = if (innerState.votedOptionOnCurrent == 0) "VOTED" else "YES",
-                        fontResId = R.font.poppins_regular,
-                        textColor = android.graphics.Color.rgb(0, 0, 0),
-                        targetHeightDp = 30f,
-                        targetWidthDp = size.width.value,
-                        shadowColor = android.graphics.Color.TRANSPARENT,
-                        shadowRadius = 0f,
-                        shadowDx = 0f,
-                        shadowDy = 0f
-                      ),
-                      contentDescription = "YES"
-                    )
-                    Button(
-                      text = "",
-                      onClick = actionRunCallback<UpdateCallback>(parameters = actionParametersOf(ActionParameters.Key<Int>("vote") to 0)),
-                      modifier = GlanceModifier.fillMaxWidth().fillMaxHeight()
-                        .background(Color.Transparent),
-                      colors = ButtonDefaults.buttonColors(backgroundColor = ColorProvider(day = Color(0x00000000), night = Color(0x00000000)
-                      ))
-                    )
-                  }
+              Box (
+                modifier = if (size.height < 190.dp) (if (innerState.votingPage) GlanceModifier.fillMaxSize() else GlanceModifier.height(0.dp)) else GlanceModifier.fillMaxSize()
+              ){
+                if(size.height < 190.dp && innerState.votingPage){
+                  Button(
+                    text = "",
+                    onClick = actionRunCallback<UpdateCallback>( parameters = actionParametersOf(ActionParameters.Key<Boolean>("switchPage") to true)),
+                    modifier = GlanceModifier.fillMaxWidth().fillMaxHeight()
+                      .background(Color.Transparent),
+                    colors = ButtonDefaults.buttonColors(backgroundColor = ColorProvider(day = Color(0x00000000), night = Color(0x00000000)
+                    ))
+                  )
                 }
+                Column(
+                  modifier = GlanceModifier.fillMaxSize(),
+                  horizontalAlignment = Alignment.CenterHorizontally,
+                  verticalAlignment = Alignment.CenterVertically
+                ) {
+                  // FIRST BUTTON
+                  Box(modifier = GlanceModifier.padding(bottom = 6.dp)) {
+                    Box(
+                      modifier = GlanceModifier.width(size.width * 11 / 12)
+                        .height(40.dp)
+                        .background(
+                          RoundedGradientImage.createRoundedGradientImage(
+                            context,
+                            (size.width * 11 / 12).value,
+                            40.dp.value,
+                            0x00000000.toInt(), //0xFFAFC0C7.toInt(),
+                            0x00000000.toInt(),//0xFFD0E1E5.toInt(),
+                            120f,
+                            borderWidth = 2f,
+                            borderColor =  if (innerState.votedOptionOnCurrent == 0) 0xFF90EE90.toInt() else 0xFFFFFFFF.toInt()
+                          )
+                        )
+                    ) {
+                      Row(
+                        modifier = GlanceModifier.fillMaxSize(),
+                        verticalAlignment = Alignment.CenterVertically
+                      ) {
+                        Image(
+                          modifier = GlanceModifier.padding(start = 12.dp),
+                          provider = TextToFitBitmapProvider.fromText(
+                            context = context,
+                            text = if (innerState.votedOptionOnCurrent == 0) "VOTED" else "YES",
+                            fontResId = R.font.poppins_regular,
+                            textColor = android.graphics.Color.rgb(255, 255, 255),
+                            targetHeightDp = 30f,
+                            targetWidthDp = size.width.value,
+                            shadowColor = android.graphics.Color.TRANSPARENT,
+                            shadowRadius = 0f,
+                            shadowDx = 0f,
+                            shadowDy = 0f
+                          ),
+                          contentDescription = "YES"
+                        )
+                      }
+                      if (innerState.votedOptionOnCurrent != -1) {
+                        Row(
+                          modifier = GlanceModifier.fillMaxSize(),
+                          verticalAlignment = Alignment.CenterVertically,
+                          horizontalAlignment = Alignment.End
+                        ) {
+                          Image(
+                            modifier = GlanceModifier.padding(end = 12.dp),
+                            provider = TextToFitBitmapProvider.fromText(
+                            context = context,
+                            text = innerState.firstAnswerPercentage.toString() + "%",
+                            fontResId = R.font.poppins_regular,
+                            textColor = android.graphics.Color.rgb(255, 255, 255),
+                            targetHeightDp = 30f,
+                            targetWidthDp = size.width.value,
+                            shadowColor = android.graphics.Color.TRANSPARENT,
+                            shadowRadius = 0f,
+                            shadowDx = 0f,
+                            shadowDy = 0f
+                          ),
+                          contentDescription = "YES"
+                          )
+                        }
+                      }
 
-                // SECOND BUTTON
-                Box(modifier = GlanceModifier) {
-                  Row(
-                    modifier = GlanceModifier
-                      .width(size.width * 11 / 12)
+                      Button(
+                        text = "",
+                        onClick = actionRunCallback<UpdateCallback>(
+                          parameters = actionParametersOf(
+                            ActionParameters.Key<Int>("vote") to 0
+                          )
+                        ),
+                        modifier = GlanceModifier.fillMaxSize()
+                          .background(Color.Transparent),
+                        colors = ButtonDefaults.buttonColors(
+                          backgroundColor = ColorProvider(
+                            day = Color(0x00000000), night = Color(0x00000000)
+                          )
+                        )
+                      )
+                    }
+                  }
+
+
+                  // SECOND BUTTON
+                  Box(
+                    modifier = GlanceModifier.width(size.width * 11 / 12)
                       .height(40.dp)
                       .background(
                         RoundedGradientImage.createRoundedGradientImage(
@@ -173,41 +209,75 @@ class Widget1 : GlanceAppWidget() {
                           0x00000000.toInt(),//0xFFD0E1E5.toInt(),
                           120f,
                           borderWidth = 2f,
-                          borderColor = 0xFFA9A9A9.toInt()
+                          borderColor = if (innerState.votedOptionOnCurrent == 1) 0xFF90EE90.toInt() else 0xFFFFFFFF.toInt()
                         )
-                      ),
-                    verticalAlignment = Alignment.CenterVertically
+                      )
                   ) {
-                    Image(
-                      modifier = GlanceModifier.padding(start = 12.dp),
-                      provider = TextToFitBitmapProvider.fromText(
-                        context = context,
-                        text = if (innerState.votedOptionOnCurrent == 1) "VOTED" else "NO",
-                        fontResId = R.font.poppins_regular,
-                        textColor = android.graphics.Color.rgb(0, 0, 0),
-                        targetHeightDp = 30f,
-                        targetWidthDp = size.width.value,
-                        shadowColor = android.graphics.Color.TRANSPARENT,
-                        shadowRadius = 0f,
-                        shadowDx = 0f,
-                        shadowDy = 0f
-                      ),
-                      contentDescription = "NO"
-                    )
+                    Row(
+                      modifier = GlanceModifier.fillMaxSize(),
+                      verticalAlignment = Alignment.CenterVertically
+                    ) {
+                      Image(
+                        modifier = GlanceModifier.padding(start = 12.dp),
+                        provider = TextToFitBitmapProvider.fromText(
+                          context = context,
+                          text = if (innerState.votedOptionOnCurrent == 1) "VOTED" else "NO",
+                          fontResId = R.font.poppins_regular,
+                          textColor = android.graphics.Color.rgb(255, 255, 255),
+                          targetHeightDp = 30f,
+                          targetWidthDp = size.width.value,
+                          shadowColor = android.graphics.Color.TRANSPARENT,
+                          shadowRadius = 0f,
+                          shadowDx = 0f,
+                          shadowDy = 0f
+                        ),
+                        contentDescription = "NO"
+                      )
+                    }
+                    if (innerState.votedOptionOnCurrent != -1) {
+                      Row(
+                        modifier = GlanceModifier.fillMaxSize(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalAlignment = Alignment.End
+                      ) {
+                        Image(
+                          modifier = GlanceModifier.padding(end = 12.dp),
+                          provider = TextToFitBitmapProvider.fromText(
+                            context = context,
+                            text = innerState.secondAnswerPercentage.toString() + "%",
+                            fontResId = R.font.poppins_regular,
+                            textColor = android.graphics.Color.rgb(255, 255, 255),
+                            targetHeightDp = 30f,
+                            targetWidthDp = size.width.value,
+                            shadowColor = android.graphics.Color.TRANSPARENT,
+                            shadowRadius = 0f,
+                            shadowDx = 0f,
+                            shadowDy = 0f
+                          ),
+                          contentDescription = "YES"
+                        )
+                      }
+                    }
                     Button(
                       text = "",
-                      onClick = actionRunCallback<UpdateCallback>(),
-                      modifier = GlanceModifier.fillMaxWidth().fillMaxHeight()
+                      onClick = actionRunCallback<UpdateCallback>(
+                        parameters = actionParametersOf(
+                          ActionParameters.Key<Int>("vote") to 1
+                        )
+                      ),
+                      modifier = GlanceModifier.fillMaxSize()
                         .background(Color.Transparent),
-                      colors = ButtonDefaults.buttonColors(backgroundColor = ColorProvider(day = Color(0x00000000), night = Color(0x00000000)
-                      ))
+                      colors = ButtonDefaults.buttonColors(
+                        backgroundColor = ColorProvider(
+                          day = Color(0x00000000), night = Color(0x00000000)
+                        )
+                      )
                     )
                   }
                 }
               }
-        }
+          }
       }
-
 
 
       // Top reload
@@ -241,7 +311,7 @@ class Widget1 : GlanceAppWidget() {
 
       }
 
-      if(size.height < 190.dp){
+      if(size.height < 190.dp && !innerState.votingPage){
         Button(
           text = "",
           onClick = actionRunCallback<UpdateCallback>( parameters = actionParametersOf(ActionParameters.Key<Boolean>("switchPage") to true)),

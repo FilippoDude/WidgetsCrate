@@ -51,7 +51,9 @@ data class GeneralPollWidgetState(
     val backgroundId: Int,
     val currentPollId: String,
     val votedOptionOnCurrent: Int,
-    val votingPage: Boolean
+    val votingPage: Boolean,
+    val firstAnswerPercentage: Int,
+    val secondAnswerPercentage: Int
 
 ): InnerState
 
