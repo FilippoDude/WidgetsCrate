@@ -21,6 +21,8 @@ class MainActivity : FlutterActivity(){
         // Firebase
         auth = Firebase.auth
 
+
+
         // Safe to initialize your channel now
         TimeWidgetChannel(messenger, context)
         ServerFetcherWidgetChannel(messenger, context)

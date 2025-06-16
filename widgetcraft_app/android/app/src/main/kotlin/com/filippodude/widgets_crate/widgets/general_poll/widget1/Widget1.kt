@@ -81,7 +81,7 @@ class Widget1 : GlanceAppWidget() {
                     modifier = GlanceModifier,
                     provider = TextToFitBitmapProvider.fromText(
                       context = LocalContext.current,
-                      text = "Would you...?",
+                      text = innerState.question,
                       fontResId = R.font.poppins_bold,
                       textColor = android.graphics.Color.rgb(255, 255, 255),
                       targetHeightDp = 46f,
@@ -113,6 +113,7 @@ class Widget1 : GlanceAppWidget() {
                   horizontalAlignment = Alignment.CenterHorizontally,
                   verticalAlignment = Alignment.CenterVertically
                 ) {
+
                   // FIRST BUTTON
                   Box(modifier = GlanceModifier.padding(bottom = 6.dp)) {
                     Box(
@@ -123,11 +124,12 @@ class Widget1 : GlanceAppWidget() {
                             context,
                             (size.width * 11 / 12).value,
                             40.dp.value,
-                            0x00000000.toInt(), //0xFFAFC0C7.toInt(),
-                            0x00000000.toInt(),//0xFFD0E1E5.toInt(),
+                            if (innerState.votedOptionOnCurrent == 0) 0xFF90EE90.toInt() else 0xFFFF474C.toInt(), //0xFFAFC0C7.toInt(),
+                            if (innerState.votedOptionOnCurrent == 0) 0xFF90EE90.toInt() else 0xFFFF474C.toInt(),//0xFFD0E1E5.toInt(),
                             120f,
                             borderWidth = 2f,
-                            borderColor =  if (innerState.votedOptionOnCurrent == 0) 0xFF90EE90.toInt() else 0xFFFFFFFF.toInt()
+                            borderColor = if (innerState.votedOptionOnCurrent == 0) 0xFF90EE90.toInt() else (if (innerState.votedOptionOnCurrent != -1) 0xFFFF474C.toInt() else 0xFFFFFFFF.toInt()),
+                            percentage = if (innerState.votedOptionOnCurrent != -1) (innerState.firstAnswerPercentage.toFloat() / 100) else 0f
                           )
                         )
                     ) {
@@ -139,7 +141,7 @@ class Widget1 : GlanceAppWidget() {
                           modifier = GlanceModifier.padding(start = 12.dp),
                           provider = TextToFitBitmapProvider.fromText(
                             context = context,
-                            text = if (innerState.votedOptionOnCurrent == 0) "VOTED" else "YES",
+                            text = "YES",
                             fontResId = R.font.poppins_regular,
                             textColor = android.graphics.Color.rgb(255, 255, 255),
                             targetHeightDp = 30f,
@@ -205,11 +207,13 @@ class Widget1 : GlanceAppWidget() {
                           context,
                           (size.width * 11 / 12).value,
                           40.dp.value,
-                          0x00000000.toInt(), //0xFFAFC0C7.toInt(),
-                          0x00000000.toInt(),//0xFFD0E1E5.toInt(),
+                          if (innerState.votedOptionOnCurrent == 1) 0xFF90EE90.toInt() else 0xFFFF474C.toInt(), //0xFFAFC0C7.toInt(),
+                          if (innerState.votedOptionOnCurrent == 1) 0xFF90EE90.toInt() else 0xFFFF474C.toInt(),//0xFFD0E1E5.toInt(),
                           120f,
                           borderWidth = 2f,
-                          borderColor = if (innerState.votedOptionOnCurrent == 1) 0xFF90EE90.toInt() else 0xFFFFFFFF.toInt()
+                          borderColor = if (innerState.votedOptionOnCurrent == 1) 0xFF90EE90.toInt() else (if (innerState.votedOptionOnCurrent != -1) 0xFFFF474C.toInt() else 0xFFFFFFFF.toInt()),
+                          percentage = if (innerState.votedOptionOnCurrent != -1) (innerState.secondAnswerPercentage.toFloat() / 100) else 0f
+
                         )
                       )
                   ) {
@@ -221,7 +225,7 @@ class Widget1 : GlanceAppWidget() {
                         modifier = GlanceModifier.padding(start = 12.dp),
                         provider = TextToFitBitmapProvider.fromText(
                           context = context,
-                          text = if (innerState.votedOptionOnCurrent == 1) "VOTED" else "NO",
+                          text = "NO",
                           fontResId = R.font.poppins_regular,
                           textColor = android.graphics.Color.rgb(255, 255, 255),
                           targetHeightDp = 30f,

@@ -6,7 +6,7 @@ import com.google.firebase.firestore.Query
 import kotlinx.coroutines.tasks.await
 
 object PollFirebaseCalls{
-    suspend fun getLatestPoll(db: FirebaseFirestore): String?{
+    suspend fun getLatestPoll(db: FirebaseFirestore): List<String>? {
         return try {
             val documents = db.collection("polls")
                 .orderBy("creationDate", Query.Direction.DESCENDING)
@@ -17,7 +17,10 @@ object PollFirebaseCalls{
             if (documents.isEmpty) {
                 null // No poll found
             } else {
-                documents.documents[0].id
+                val doc = documents.documents[0]
+                val question = doc.getString("question")
+                val pollId = doc.id
+                if(question != null) listOf(pollId, question) else null
             }
         } catch (e: Exception) {
             Log.e("Poll", "Failed to fetch latest poll", e)

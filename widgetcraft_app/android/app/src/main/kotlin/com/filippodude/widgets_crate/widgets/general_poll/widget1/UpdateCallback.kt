@@ -58,6 +58,7 @@ class UpdateCallback : ActionCallback {
         Widget1().update(context, glanceId)
 
         var pollId = innerState.currentPollId
+        var question = innerState.question
         var votedOption = innerState.votedOptionOnCurrent
         var firstAnswerPercentage = innerState.firstAnswerPercentage
         var secondAnswerPercentage = innerState.secondAnswerPercentage
@@ -65,11 +66,38 @@ class UpdateCallback : ActionCallback {
         // Make sure poll is the latest
         val latestPoll = PollFirebaseCalls.getLatestPoll(db)
         if(latestPoll != null){
-            if(!latestPoll.equals(innerState.currentPollId)){
-                pollId = latestPoll
+            if(!latestPoll[0].equals(innerState.currentPollId)){
+                pollId = latestPoll[0]
+                question = latestPoll[1]
                 votedOption = -1
             }
         }
+
+        if(!pollId.isEmpty() && votedOption == -1) {
+            try{
+                val auth = FirebaseAuth.getInstance()
+                val user = auth.signInAnonymously().await()
+                val actualUser = user.user
+                if(actualUser != null) {
+                    if (vote == 0 || vote == 1) {
+                        try {
+                            val doc = db.collection("polls").document(pollId).collection("votes").document(actualUser.uid)
+                            val snapshot = doc.get().await()
+                            if(!snapshot.exists()){
+                                doc.set(mapOf("vote" to vote)).await()
+                                votedOption = vote
+                                Log.d("POLL", "VOTED")
+                            }
+                        } catch (e: Exception) {
+                            Log.e("UserCheck", "Failed to check or set user UID", e)
+                        }
+                    }
+                }
+            } catch (e: Exception) {
+                Log.e("UserCheck", "Failed to log in", e)
+            }
+        }
+
         GeneralPollApiClient().getDataOfServer(
                 ClientData(
                     poll = pollId
@@ -83,31 +111,7 @@ class UpdateCallback : ActionCallback {
                             firstAnswerPercentage = serverData.firstAnswerPercentage.toInt()
                             secondAnswerPercentage = serverData.secondAnswerPercentage.toInt()
                         }
-                        
-                        if(!pollId.isEmpty() && votedOption == -1) {
-                            try{
-                                val auth = FirebaseAuth.getInstance()
-                                val user = auth.signInAnonymously().await()
-                                val actualUser = user.user
-                                if(actualUser != null) {
-                                    if (vote == 0 || vote == 1) {
-                                        try {
-                                            val doc = db.collection("polls").document(pollId).collection("votes").document(actualUser.uid)
-                                            val snapshot = doc.get().await()
-                                            if(!snapshot.exists()){
-                                                doc.set(mapOf("vote" to vote)).await()
-                                                votedOption = vote
-                                                Log.d("POLL", "VOTED")
-                                            }
-                                        } catch (e: Exception) {
-                                            Log.e("UserCheck", "Failed to check or set user UID", e)
-                                        }
-                                    }
-                                }
-                            } catch (e: Exception) {
-                                Log.e("UserCheck", "Failed to log in", e)
-                            }
-                        }
+
 
                         updateAppWidgetState(context = context, glanceId = glanceId, definition = Widget1().stateDefinition) {
                                 prev -> prev.copy(
@@ -116,7 +120,8 @@ class UpdateCallback : ActionCallback {
                                 currentPollId = pollId,
                                 votedOptionOnCurrent = votedOption,
                                 firstAnswerPercentage = firstAnswerPercentage,
-                                secondAnswerPercentage = secondAnswerPercentage
+                                secondAnswerPercentage = secondAnswerPercentage,
+                                question = question
                             )
                         )
                         }

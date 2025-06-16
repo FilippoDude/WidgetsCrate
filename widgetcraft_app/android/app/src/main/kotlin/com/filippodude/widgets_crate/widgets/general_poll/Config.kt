@@ -21,14 +21,7 @@ object WidgetData{
         false,
         false,
         false,
-        WidgetInnerState(
-            backgroundId = 0,
-            currentPollId = "",
-            votedOptionOnCurrent = -1,
-            votingPage = false,
-            firstAnswerPercentage = -1,
-            secondAnswerPercentage = -1
-        )
+        WidgetInnerState()
     )
 
     object ChannelKeys{

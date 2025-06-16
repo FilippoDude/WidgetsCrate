@@ -19,7 +19,8 @@ object RoundedGradientImage {
         endColor: Int,
         radius: Float,
         borderWidth: Float = 0f,
-        borderColor: Int = Color.BLACK
+        borderColor: Int = Color.BLACK,
+        percentage: Float = 1f
     ): ImageProvider {
         val metrics = context.resources.displayMetrics
         val widthInPx = (width * metrics.density).toInt()
@@ -29,22 +30,23 @@ object RoundedGradientImage {
         val bitmap = Bitmap.createBitmap(widthInPx, heightInPx, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
 
-        // Gradient paint
+        val fillWidth = (widthInPx * percentage.coerceIn(0f, 1f))
+
+        // Draw the filled gradient part
         val gradientPaint = Paint().apply {
             isAntiAlias = true
             shader = LinearGradient(
                 0f, 0f,
-                widthInPx.toFloat(), 0f,
+                fillWidth, 0f,
                 startColor, endColor,
                 Shader.TileMode.CLAMP
             )
         }
 
-        // Draw gradient background
-        val rect = RectF(0f, 0f, widthInPx.toFloat(), heightInPx.toFloat())
-        canvas.drawRoundRect(rect, radius, radius, gradientPaint)
+        val fillRect = RectF(0f, 0f, fillWidth, heightInPx.toFloat())
+        canvas.drawRoundRect(fillRect, radius, radius, gradientPaint)
 
-        // Draw border if borderWidth > 0
+        // Draw border if needed
         if (borderPx > 0f) {
             val borderPaint = Paint().apply {
                 isAntiAlias = true
@@ -53,7 +55,6 @@ object RoundedGradientImage {
                 color = borderColor
             }
 
-            // Inset the border rect to draw border inside
             val borderRect = RectF(
                 borderPx / 2,
                 borderPx / 2,
