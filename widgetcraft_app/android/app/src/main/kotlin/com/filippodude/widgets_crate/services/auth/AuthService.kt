@@ -1,12 +1,11 @@
 package com.filippodude.widgets_crate.services.auth
 
 import android.util.Log
-import com.filippodude.widgets_crate.api.AnonTokenFetcherApiClient
-import com.filippodude.widgets_crate.api.ClientData
-import com.filippodude.widgets_crate.api.ServerData
+import com.filippodude.widgets_crate.services.auth.api.AnonTokenFetcherApiClient
+import com.filippodude.widgets_crate.services.auth.api.ClientData
+import com.filippodude.widgets_crate.services.auth.api.ServerData
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
-import com.google.firebase.firestore.auth.User
 import kotlinx.coroutines.tasks.await
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException

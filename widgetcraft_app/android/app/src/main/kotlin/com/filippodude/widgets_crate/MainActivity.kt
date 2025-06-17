@@ -1,5 +1,6 @@
 package com.filippodude.widgets_crate
 
+import com.filippodude.widgets_crate.widgets.general_poll.firebase.PollFirebaseMessaging
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.ktx.auth
 import com.google.firebase.ktx.Firebase
@@ -18,6 +19,9 @@ class MainActivity : FlutterActivity(){
 
         // Firebase
         auth = Firebase.auth
+
+        // Firebase Messaging
+        PollFirebaseMessaging.subscribeToTopic()
 
         // Safe to initialize your channel now
         TimeWidgetChannel(messenger, context)

@@ -9,8 +9,6 @@ import com.filippodude.widgets_crate.widgets.base.BaseWorkManagerRepository
 import com.filippodude.widgets_crate.widgets.general_poll.WidgetData
 import com.filippodude.widgets_crate.widgets.general_poll.widget1.Widget1
 
-
-
 class WidgetUpdateWorker(
     context: Context,
     workerParams: WorkerParameters
@@ -24,7 +22,6 @@ class WidgetUpdateWorker(
                 // CODE HERE
                 Widget1().update(applicationContext, glanceId)
                 BaseWorkManagerRepository(applicationContext).scheduleWidgetWorker(WidgetData.DATASTORE_FILE_IDENTIFIER, applicationContext, 3600, glanceId, WidgetUpdateWorker::class.java)
-
             }
         } catch (e: Exception){
             null

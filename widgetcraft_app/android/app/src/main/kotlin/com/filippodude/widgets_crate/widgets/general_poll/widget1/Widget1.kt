@@ -52,7 +52,6 @@ import com.filippodude.widgets_crate.widgets.general_poll.WidgetInnerState
 class Widget1 : GlanceAppWidget() {
   @Composable
   private fun GlanceContent(state: BaseWidgetState, context: Context) {
-
     val size = LocalSize.current
     Log.d("TEST", size.height.toString())
     val innerState = state.innerState as WidgetInnerState
@@ -283,7 +282,6 @@ class Widget1 : GlanceAppWidget() {
           }
       }
 
-
       // Top reload
       Row(modifier = GlanceModifier.fillMaxWidth(), horizontalAlignment = Alignment.End, verticalAlignment = Alignment.Vertical.CenterVertically) {
         if (state.loading) {
@@ -292,7 +290,6 @@ class Widget1 : GlanceAppWidget() {
             modifier = GlanceModifier.height(25.dp).width(25.dp).padding(top = 10.dp, end = 10.dp)
           )
         } else {
-
           Box(
             modifier = GlanceModifier.height(25.dp).width(25.dp).padding(top = 10.dp, end = 10.dp)
           ) {
@@ -312,7 +309,6 @@ class Widget1 : GlanceAppWidget() {
             )
           }
         }
-
       }
 
       if(size.height < 190.dp && !innerState.votingPage){
@@ -325,7 +321,6 @@ class Widget1 : GlanceAppWidget() {
           ))
         )
       }
-
 
     } else {
       Box {

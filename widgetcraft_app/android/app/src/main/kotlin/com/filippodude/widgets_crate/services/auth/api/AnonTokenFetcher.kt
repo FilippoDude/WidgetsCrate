@@ -1,4 +1,4 @@
-package com.filippodude.widgets_crate.api
+package com.filippodude.widgets_crate.services.auth.api
 import okhttp3.*
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
