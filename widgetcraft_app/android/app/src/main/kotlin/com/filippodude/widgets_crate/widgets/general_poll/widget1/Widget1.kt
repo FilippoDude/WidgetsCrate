@@ -85,7 +85,7 @@ class Widget1 : GlanceAppWidget() {
                       fontResId = R.font.poppins_bold,
                       textColor = android.graphics.Color.rgb(255, 255, 255),
                       targetHeightDp = 46f,
-                      targetWidthDp = size.width.value,
+                      targetWidthDp = size.width.value * 11/12,
                       shadowColor = android.graphics.Color.TRANSPARENT,
                       shadowRadius = 0f,
                       shadowDx = 0f,

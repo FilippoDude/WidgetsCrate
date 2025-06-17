@@ -7,15 +7,15 @@ import androidx.glance.action.ActionParameters
 import androidx.glance.appwidget.action.ActionCallback
 import androidx.glance.appwidget.state.getAppWidgetState
 import androidx.glance.appwidget.state.updateAppWidgetState
+import com.filippodude.widgets_crate.services.auth.AuthService
 import com.filippodude.widgets_crate.widgets.base.BaseWorkManagerRepository
 import com.filippodude.widgets_crate.widgets.general_poll.WidgetData
 import com.filippodude.widgets_crate.widgets.general_poll.WidgetInnerState
 import com.filippodude.widgets_crate.widgets.general_poll.api.ClientData
-import com.filippodude.widgets_crate.widgets.general_poll.api.GeneralPollApiClient
 import com.filippodude.widgets_crate.widgets.general_poll.api.ServerData
+import com.filippodude.widgets_crate.widgets.general_poll.api.GeneralPollApiClient
 import com.filippodude.widgets_crate.widgets.general_poll.firebase.PollFirebaseCalls
 import com.filippodude.widgets_crate.widgets.general_poll.scheduledWorker.WidgetUpdateWorker
-import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -29,10 +29,12 @@ class UpdateCallback : ActionCallback {
         glanceId: GlanceId,
         actionParameters: ActionParameters
     ) {
+        var state = getAppWidgetState(context = context, glanceId = glanceId, definition = Widget1().stateDefinition).copy()
+        if(state.loading){return}
+        val innerState = state.innerState as WidgetInnerState
+
         val switchPageKey = ActionParameters.Key<Boolean>("switchPage")
         val switchPage = actionParameters[switchPageKey]
-        var state = getAppWidgetState(context = context, glanceId = glanceId, definition = Widget1().stateDefinition).copy()
-        val innerState = state.innerState as WidgetInnerState
         if(switchPage == true){
             updateAppWidgetState(context = context, glanceId = glanceId, definition = Widget1().stateDefinition) {
                 prev -> prev.copy(
@@ -75,9 +77,7 @@ class UpdateCallback : ActionCallback {
 
         if(!pollId.isEmpty() && votedOption == -1) {
             try{
-                val auth = FirebaseAuth.getInstance()
-                val user = auth.signInAnonymously().await()
-                val actualUser = user.user
+                val actualUser = AuthService.getUser()
                 if(actualUser != null) {
                     if (vote == 0 || vote == 1) {
                         try {

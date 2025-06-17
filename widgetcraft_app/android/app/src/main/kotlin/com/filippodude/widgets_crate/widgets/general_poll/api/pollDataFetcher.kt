@@ -27,7 +27,7 @@ class GeneralPollApiClient {
     fun getDataOfServer(clientData: ClientData, callback: DataCallback) {
         val jsonSendAdapter = moshi.adapter(ClientData::class.java)
         val requestBody = jsonSendAdapter.toJson(clientData).toRequestBody("application/json; charset=utf-8".toMediaType())
-        val request = Request.Builder().url("https://privatetesting.filippodude.cc/widgets/poll").post(requestBody).build()
+        val request = Request.Builder().url("https://widgetcraftappapi.filippodude.cc/widgets/poll").post(requestBody).build()
 
         client.newCall(request).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {
@@ -54,27 +54,4 @@ class GeneralPollApiClient {
             }
         })
     }
-
-    /*interface SuccessfullPingCallback{
-        fun successfullPing(ping: Boolean)
-    }
-
-    fun pingMinecraftServer(clientData: ClientData, callback: SuccessfullPingCallback) {
-        val jsonSendAdapter = moshi.adapter(ClientData::class.java)
-        val requestBody = jsonSendAdapter.toJson(clientData).toRequestBody("application/json; charset=utf-8".toMediaType())
-        val request = Request.Builder().url("https://privatetesting.filippodude.cc/widgets/minecraft_ping").post(requestBody).build()
-
-        client.newCall(request).enqueue(object : Callback {
-            override fun onFailure(call: Call, e: IOException) {
-                callback.successfullPing(false)
-            }
-            override fun onResponse(call: Call, response: Response) {
-                if (response.isSuccessful) {
-                    callback.successfullPing(true)
-                } else {
-                    callback.successfullPing(false)
-                }
-            }
-        })
-    }*/
 }
