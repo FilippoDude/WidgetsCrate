@@ -169,7 +169,7 @@ class GeneralPollWidget implements WidgetBase {
   @override
   final String title = "Poll Widget";
   @override
-  final String previewImagePath = "assets/images/widgets_minecraft_sign_preview.png";
+  final String previewImagePath = "assets/images/widgets_general_poll_preview.png";
   @override
   // UPDATE ON ANDROID
   final MethodChannel channel = MethodChannel('com.filippodude.widgets_crate.widgets/poll');

@@ -15,7 +15,6 @@ object WidgetData{
     // General
     const val CHANNEL_IDENTIFIER = "com.filippodude.widgets_crate.widgets/poll"
     const val DATASTORE_FILE_IDENTIFIER = "GENERAL_POLL_WIDGET_"
-
     // Default Widget State
     val DEFAULT_STATE = BaseWidgetState(
         false,
