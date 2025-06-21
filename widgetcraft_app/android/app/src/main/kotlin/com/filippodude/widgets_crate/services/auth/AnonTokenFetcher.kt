@@ -1,4 +1,4 @@
-package com.filippodude.widgets_crate.services.auth.api
+package com.filippodude.widgets_crate.services.auth
 import okhttp3.*
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
@@ -26,7 +26,7 @@ class AnonTokenFetcherApiClient {
     fun getDataOfServer(clientData: ClientData, callback: DataCallback) {
         val jsonSendAdapter = moshi.adapter(ClientData::class.java)
         val requestBody = jsonSendAdapter.toJson(clientData).toRequestBody("application/json; charset=utf-8".toMediaType())
-        val request = Request.Builder().url("https://privatetesting.filippodude.cc/register/anon").post(requestBody).build()
+        val request = Request.Builder().url(ANON_TOKEN_FETCHER_URL).post(requestBody).build()
 
         client.newCall(request).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {

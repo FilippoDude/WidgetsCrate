@@ -1,6 +1,7 @@
 package com.filippodude.widgets_crate.widgets.general_poll
 import android.content.Context
 import androidx.datastore.core.DataStore
+import com.filippodude.widgets_crate.services.firebaseMessaging.FirebaseMessagingTopicsHandler
 import com.filippodude.widgets_crate.widgets.base.BaseDefaultDatastoreRepository
 import com.filippodude.widgets_crate.widgets.BaseWidgetState
 import com.filippodude.widgets_crate.widgets.GeneralPollWidgetState
@@ -15,6 +16,9 @@ object WidgetData{
     // General
     const val CHANNEL_IDENTIFIER = "com.filippodude.widgets_crate.widgets/poll"
     const val DATASTORE_FILE_IDENTIFIER = "GENERAL_POLL_WIDGET_"
+    const val POLL_PERCENTAGES_API = "https://widgetcraftappapi.filippodude.cc/widgets/poll"
+    val FIREBASE_MESSAGING_TOPIC = FirebaseMessagingTopicsHandler.Topics.GENERAL_POLL
+
     // Default Widget State
     val DEFAULT_STATE = BaseWidgetState(
         false,

@@ -1,4 +1,5 @@
 package com.filippodude.widgets_crate.widgets.general_poll.api
+import com.filippodude.widgets_crate.widgets.general_poll.WidgetData
 import okhttp3.*
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
@@ -27,7 +28,7 @@ class GeneralPollApiClient {
     fun getDataOfServer(clientData: ClientData, callback: DataCallback) {
         val jsonSendAdapter = moshi.adapter(ClientData::class.java)
         val requestBody = jsonSendAdapter.toJson(clientData).toRequestBody("application/json; charset=utf-8".toMediaType())
-        val request = Request.Builder().url("https://widgetcraftappapi.filippodude.cc/widgets/poll").post(requestBody).build()
+        val request = Request.Builder().url(WidgetData.POLL_PERCENTAGES_API).post(requestBody).build()
 
         client.newCall(request).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {

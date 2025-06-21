@@ -10,7 +10,7 @@ class ThisFirebaseMessagingService : FirebaseMessagingService() {
         if(message.data.isNotEmpty()){
             val topic = message.data["topic"]
             when (topic) {
-                "general_poll_widget" -> PollFirebaseMessaging.handleData()
+                FirebaseMessagingTopicsHandler.Topics.GENERAL_POLL.identifier -> FirebaseMessagingTopicsHandler.Topics.GENERAL_POLL.handleData()
                 else -> Log.w("FCM", "Unknown topic or missing topic key")
             }
         }

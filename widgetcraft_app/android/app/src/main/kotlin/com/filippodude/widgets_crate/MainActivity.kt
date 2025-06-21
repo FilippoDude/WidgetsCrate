@@ -10,6 +10,7 @@ import com.filippodude.widgets_crate.widgets.minecraft_sign.WidgetChannel as Min
 import com.filippodude.widgets_crate.widgets.general_poll.WidgetChannel as GeneralPollWidgetChannel
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
+
 lateinit var auth: FirebaseAuth
 
 class MainActivity : FlutterActivity(){
@@ -20,7 +21,7 @@ class MainActivity : FlutterActivity(){
         // Firebase
         auth = Firebase.auth
 
-        // Firebase Messaging
+        // Firebase Messaging Topics
         PollFirebaseMessaging.subscribeToTopic()
 
         // Safe to initialize your channel now
