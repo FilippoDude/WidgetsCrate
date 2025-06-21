@@ -1,4 +1,5 @@
 package com.filippodude.widgets_crate.widgets.minecraft_server_fetcher.api
+import com.filippodude.widgets_crate.widgets.minecraft_server_fetcher.WidgetData
 import okhttp3.*
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
@@ -31,7 +32,7 @@ class MinecraftApiClient {
     fun getDataOfServer(clientData: ClientData, callback: DataCallback) {
         val jsonSendAdapter = moshi.adapter(ClientData::class.java)
         val requestBody = jsonSendAdapter.toJson(clientData).toRequestBody("application/json; charset=utf-8".toMediaType())
-        val request = Request.Builder().url("https://widgetcraftappapi.filippodude.cc/widgets/minecraft").post(requestBody).build()
+        val request = Request.Builder().url(WidgetData.SERVER_INFO_API).post(requestBody).build()
 
         client.newCall(request).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {

@@ -77,7 +77,7 @@
             android:value="2" />
 
         <service
-            android:name=".services.firebaseMessaging.FirebaseMessaggingService"
+            android:name=".services.firebaseMessaging.ThisFirebaseMessagingService"
             android:exported="false">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />

@@ -64,11 +64,12 @@ class BaseWorkManagerRepository(context: Context) {
         datastoreFileIdentifier: String,
         context: Context,
         glanceId: GlanceId,
-        workerClass: Class<T>
+        workerClass: Class<T>,
+        customInputDataBuilder: Data.Builder = Data.Builder()
     ) {
         val workRequest = OneTimeWorkRequest.Builder(workerClass)
             .addTag(datastoreFileIdentifier + glanceId.hashCode())
-            .setInputData(Data.Builder().putInt("glance_id_hash",glanceId.hashCode()).build())
+            .setInputData(customInputDataBuilder.putInt("glance_id_hash",glanceId.hashCode()).build())
             .build()
 
         WorkManager.getInstance(context).enqueueUniqueWork(

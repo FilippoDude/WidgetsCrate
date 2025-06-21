@@ -7,6 +7,7 @@ import androidx.glance.action.ActionParameters
 import androidx.glance.appwidget.action.ActionCallback
 import androidx.glance.appwidget.state.getAppWidgetState
 import androidx.glance.appwidget.state.updateAppWidgetState
+import androidx.work.Data
 import com.filippodude.widgets_crate.services.auth.AuthService
 import com.filippodude.widgets_crate.widgets.base.BaseWorkManagerRepository
 import com.filippodude.widgets_crate.widgets.general_poll.WidgetData
@@ -22,6 +23,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
+import kotlin.collections.get
 
 class UpdateCallback : ActionCallback {
     override suspend fun onAction(
@@ -29,108 +31,19 @@ class UpdateCallback : ActionCallback {
         glanceId: GlanceId,
         actionParameters: ActionParameters
     ) {
-        var state = getAppWidgetState(context = context, glanceId = glanceId, definition = Widget1().stateDefinition).copy()
-        if(state.loading){return}
-        val innerState = state.innerState as WidgetInnerState
-
-        val switchPageKey = ActionParameters.Key<Boolean>("switchPage")
-        val switchPage = actionParameters[switchPageKey]
-        if(switchPage == true){
-            updateAppWidgetState(context = context, glanceId = glanceId, definition = Widget1().stateDefinition) {
-                prev -> prev.copy(
-                    innerState = innerState.copy(
-                        votingPage = !innerState.votingPage
-                    )
-                )
-            }
-            Widget1().update(context, glanceId)
-            return
-        }
-
-        val voteKey = ActionParameters.Key<Int>("vote")
-        val vote = actionParameters[voteKey]
-
-        val db = FirebaseFirestore.getInstance()
-
-        updateAppWidgetState(context = context, glanceId = glanceId, definition = Widget1().stateDefinition) {
-                prev -> prev.copy(
-                loading = true
-            )
-        }
-        Widget1().update(context, glanceId)
-
-        var pollId = innerState.currentPollId
-        var question = innerState.question
-        var votedOption = innerState.votedOptionOnCurrent
-        var firstAnswerPercentage = innerState.firstAnswerPercentage
-        var secondAnswerPercentage = innerState.secondAnswerPercentage
-
-        // Make sure poll is the latest
-        val latestPoll = PollFirebaseCalls.getLatestPoll(db)
-        if(latestPoll != null){
-            if(!latestPoll[0].equals(innerState.currentPollId)){
-                pollId = latestPoll[0]
-                question = latestPoll[1]
-                votedOption = -1
-            }
-        }
-
-        if(!pollId.isEmpty() && votedOption == -1) {
-            try{
-                val actualUser = AuthService.getUser()
-                if(actualUser != null) {
-                    if (vote == 0 || vote == 1) {
-                        try {
-                            val doc = db.collection("polls").document(pollId).collection("votes").document(actualUser.uid)
-                            val snapshot = doc.get().await()
-                            if(!snapshot.exists()){
-                                doc.set(mapOf("vote" to vote)).await()
-                                votedOption = vote
-                                Log.d("POLL", "VOTED")
-                            }
-                        } catch (e: Exception) {
-                            Log.e("UserCheck", "Failed to check or set user UID", e)
-                        }
-                    }
-                }
-            } catch (e: Exception) {
-                Log.e("UserCheck", "Failed to log in", e)
-            }
-        }
-
-        GeneralPollApiClient().getDataOfServer(
-                ClientData(
-                    poll = pollId
-                ),
-            object : GeneralPollApiClient.DataCallback {
-                override fun onDataFetched(serverData: ServerData?) {
-                    CoroutineScope(SupervisorJob() + Dispatchers.Default).launch {
-                        Log.d("API", serverData.toString())
-                        if (serverData != null) {
-                            Log.d("API2", serverData.firstAnswerPercentage.toInt().toString())
-                            firstAnswerPercentage = serverData.firstAnswerPercentage.toInt()
-                            secondAnswerPercentage = serverData.secondAnswerPercentage.toInt()
-                        }
-
-
-                        updateAppWidgetState(context = context, glanceId = glanceId, definition = Widget1().stateDefinition) {
-                                prev -> prev.copy(
-                            loading = false,
-                            innerState = innerState.copy(
-                                currentPollId = pollId,
-                                votedOptionOnCurrent = votedOption,
-                                firstAnswerPercentage = firstAnswerPercentage,
-                                secondAnswerPercentage = secondAnswerPercentage,
-                                question = question
-                            )
-                        )
-                        }
-
-                        BaseWorkManagerRepository(context).runWidgetWorkerNow(WidgetData.DATASTORE_FILE_IDENTIFIER, context, glanceId, WidgetUpdateWorker::class.java)
-
-                    }
-                }
-            }
+        val workDataBuilder = Data.Builder()
+        val switchPageKey = "switchPage"
+        val switchPage = actionParameters[ActionParameters.Key<Boolean>(switchPageKey)]
+        if(switchPage != null) workDataBuilder.putBoolean(switchPageKey, switchPage)
+        val voteKey = "vote"
+        val vote = actionParameters[ActionParameters.Key<Int>(voteKey)]
+        if(vote != null) workDataBuilder.putInt(voteKey, vote)
+        BaseWorkManagerRepository(context).runWidgetWorkerNow(
+            WidgetData.DATASTORE_FILE_IDENTIFIER,
+            context,
+            glanceId,
+            WidgetUpdateWorker::class.java,
+            customInputDataBuilder = workDataBuilder
         )
     }
 }

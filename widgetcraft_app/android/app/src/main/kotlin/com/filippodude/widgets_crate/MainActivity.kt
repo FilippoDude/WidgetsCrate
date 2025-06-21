@@ -11,8 +11,9 @@ import com.filippodude.widgets_crate.widgets.general_poll.WidgetChannel as Gener
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 
-lateinit var auth: FirebaseAuth
+const val DEVELOPMENT_MODE = true
 
+lateinit var auth: FirebaseAuth
 class MainActivity : FlutterActivity(){
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
