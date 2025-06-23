@@ -61,6 +61,14 @@ class _WidgetPageState extends State<GeneralPollWidgetPage>{
                             fontWeight: FontWeight.bold,
                             fontSize: 16
                           )),
+                          const Text(
+                            "Votes are completly anonymous!", 
+                            style: TextStyle(
+                            color: Colors.white,
+                            fontFamily: "Poppins",
+                            fontWeight: FontWeight.bold,
+                            fontSize: 12
+                          )),
                           /*Container(
                             width: 200,
                             height: 36,
