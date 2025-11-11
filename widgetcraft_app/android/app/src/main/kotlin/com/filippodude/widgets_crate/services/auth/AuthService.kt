@@ -24,7 +24,6 @@ object AuthService {
 
     private suspend fun fetchCustomTokenFromApi(): String = suspendCoroutine { cont ->
         AnonTokenFetcherApiClient().getDataOfServer(
-            ClientData(poll = "pollId"),
             object : AnonTokenFetcherApiClient.DataCallback {
                 override fun onDataFetched(serverData: ServerData?) {
                     if (serverData != null) {

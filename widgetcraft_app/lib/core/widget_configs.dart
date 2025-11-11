@@ -30,31 +30,39 @@ final Map<MinecraftServerFetcherChannelKeys, String> minecraftServerFetcherChann
   MinecraftServerFetcherChannelKeys.serverIp: "lol"
 };*/
 
-
-
 // Base widget class that all home widgets must implement
-abstract class WidgetBase{
+abstract class WidgetBase {
   final String title;
   final String previewImagePath;
   final MethodChannel channel;
   final Enum subtype;
 
-  WidgetBase({required this.channel, required this.previewImagePath, required this.title, required this.subtype});
+  WidgetBase({
+    required this.channel,
+    required this.previewImagePath,
+    required this.title,
+    required this.subtype,
+  });
   Widget getOptionsPage({int? widgetId});
 }
 
-enum WidgetType {minecraft, general}
+enum WidgetType { minecraft, general }
 
 // MINECRAFT WIDGETS
-enum MinecraftWidgetSubtype {serverFetcher, sign, time}
+enum MinecraftWidgetSubtype { serverFetcher, sign, time }
 
 // -- Minecraft Server Fetcher
-class MinecraftServerFetcherChannelKeys{
+class MinecraftServerFetcherChannelKeys {
   final String serverIp;
   final String serverPort;
   final String updateTime;
   final String backgroundId;
-  MinecraftServerFetcherChannelKeys({required this.serverIp, required this.serverPort, required this.updateTime, required this.backgroundId});
+  MinecraftServerFetcherChannelKeys({
+    required this.serverIp,
+    required this.serverPort,
+    required this.updateTime,
+    required this.backgroundId,
+  });
 }
 
 class MinecraftServerFetcherWidget implements WidgetBase {
@@ -64,29 +72,38 @@ class MinecraftServerFetcherWidget implements WidgetBase {
   final String previewImagePath = "assets/images/widgets_minecraft_preview.png";
   @override
   // UPDATE ON ANDROID
-  final MethodChannel channel = MethodChannel('com.filippodude.widgets_crate.widgets/minecraft_server_fetcher');
-  @override 
-  Enum get subtype => MinecraftWidgetSubtype.serverFetcher;
-  
-  MinecraftServerFetcherChannelKeys channelKeys = MinecraftServerFetcherChannelKeys(
-    serverIp: "server_ip",
-    serverPort: "server_port",
-    updateTime: "update_time",
-    backgroundId: "background_id"
+  final MethodChannel channel = MethodChannel(
+    'com.filippodude.widgets_crate.widgets/minecraft_server_fetcher',
   );
+  @override
+  Enum get subtype => MinecraftWidgetSubtype.serverFetcher;
+
+  MinecraftServerFetcherChannelKeys channelKeys =
+      MinecraftServerFetcherChannelKeys(
+        serverIp: "server_ip",
+        serverPort: "server_port",
+        updateTime: "update_time",
+        backgroundId: "background_id",
+      );
 
   final List<String> backgrounds = [
     "assets/images/widgets_minecraft_background_0.png",
-    "assets/images/widgets_minecraft_background_1.png"
+    "assets/images/widgets_minecraft_background_1.png",
   ];
 
   @override
-  Widget getOptionsPage({int? widgetId}){return MinecraftServerFetcherWidgetPage(widgetId: widgetId, widgetInstance: this);}
+  Widget getOptionsPage({int? widgetId}) {
+    return MinecraftServerFetcherWidgetPage(
+      widgetId: widgetId,
+      widgetInstance: this,
+    );
+  }
+
   MinecraftServerFetcherWidget();
 }
 
 // -- Minecraft Time
-class MinecraftTimeChannelKeys{
+class MinecraftTimeChannelKeys {
   final String backgroundId;
   MinecraftTimeChannelKeys({required this.backgroundId});
 }
@@ -95,15 +112,18 @@ class MinecraftTimeWidget implements WidgetBase {
   @override
   final String title = "Minecraft Widget";
   @override
-  final String previewImagePath = "assets/images/widgets_minecraft_time_preview.png";
+  final String previewImagePath =
+      "assets/images/widgets_minecraft_time_preview.png";
   @override
   // UPDATE ON ANDROID
-  final MethodChannel channel = MethodChannel('com.filippodude.widgets_crate.widgets/minecraft_time');
-  @override 
+  final MethodChannel channel = MethodChannel(
+    'com.filippodude.widgets_crate.widgets/minecraft_time',
+  );
+  @override
   Enum get subtype => MinecraftWidgetSubtype.time;
-  
+
   MinecraftTimeChannelKeys channelKeys = MinecraftTimeChannelKeys(
-    backgroundId: "background_id"
+    backgroundId: "background_id",
   );
 
   final List<String> backgrounds = [
@@ -111,32 +131,45 @@ class MinecraftTimeWidget implements WidgetBase {
   ];
 
   @override
-  Widget getOptionsPage({int? widgetId}){return MinecraftTimeWidgetPage(widgetId: widgetId, widgetInstance: this);}
+  Widget getOptionsPage({int? widgetId}) {
+    return MinecraftTimeWidgetPage(widgetId: widgetId, widgetInstance: this);
+  }
+
   MinecraftTimeWidget();
 }
 
 // -- Minecraft Sign
-class MinecraftSignChannelKeys{
+class MinecraftSignChannelKeys {
   final String backgroundId;
   final String row1;
   final String row2;
   final String row3;
   final String row4;
   final String rowsNumber;
-  MinecraftSignChannelKeys({required this.row1, required this.row2, required this.row3, required this.row4, required this.rowsNumber, required this.backgroundId});
+  MinecraftSignChannelKeys({
+    required this.row1,
+    required this.row2,
+    required this.row3,
+    required this.row4,
+    required this.rowsNumber,
+    required this.backgroundId,
+  });
 }
 
 class MinecraftSignWidget implements WidgetBase {
   @override
   final String title = "Minecraft Sign Widget";
   @override
-  final String previewImagePath = "assets/images/widgets_minecraft_sign_preview.png";
+  final String previewImagePath =
+      "assets/images/widgets_minecraft_sign_preview.png";
   @override
   // UPDATE ON ANDROID
-  final MethodChannel channel = MethodChannel('com.filippodude.widgets_crate.widgets/minecraft_sign');
-  @override 
+  final MethodChannel channel = MethodChannel(
+    'com.filippodude.widgets_crate.widgets/minecraft_sign',
+  );
+  @override
   Enum get subtype => MinecraftWidgetSubtype.time;
-  
+
   MinecraftSignChannelKeys channelKeys = MinecraftSignChannelKeys(
     backgroundId: "background_id",
     row1: "row_1",
@@ -152,15 +185,18 @@ class MinecraftSignWidget implements WidgetBase {
   ];
 
   @override
-  Widget getOptionsPage({int? widgetId}){return MinecraftSignWidgetPage(widgetId: widgetId, widgetInstance: this);}
+  Widget getOptionsPage({int? widgetId}) {
+    return MinecraftSignWidgetPage(widgetId: widgetId, widgetInstance: this);
+  }
+
   MinecraftSignWidget();
 }
 
 // GENERAL WIDGETS
-enum GeneralWidgetSubtype {poll}
+enum GeneralWidgetSubtype { poll }
 
 // Poll widget
-class GeneralPollChannelKeys{
+class GeneralPollChannelKeys {
   final String backgroundId;
   GeneralPollChannelKeys({required this.backgroundId});
 }
@@ -169,13 +205,16 @@ class GeneralPollWidget implements WidgetBase {
   @override
   final String title = "Poll Widget";
   @override
-  final String previewImagePath = "assets/images/widgets_general_poll_preview.png";
+  final String previewImagePath =
+      "assets/images/widgets_general_poll_preview.png";
   @override
   // UPDATE ON ANDROID
-  final MethodChannel channel = MethodChannel('com.filippodude.widgets_crate.widgets/poll');
-  @override 
+  final MethodChannel channel = MethodChannel(
+    'com.filippodude.widgets_crate.widgets/poll',
+  );
+  @override
   Enum get subtype => GeneralWidgetSubtype.poll;
-  
+
   GeneralPollChannelKeys channelKeys = GeneralPollChannelKeys(
     backgroundId: "background_id",
   );
@@ -185,40 +224,32 @@ class GeneralPollWidget implements WidgetBase {
   ];
 
   @override
-  Widget getOptionsPage({int? widgetId}){return GeneralPollWidgetPage(widgetId: widgetId, widgetInstance: this);}
+  Widget getOptionsPage({int? widgetId}) {
+    return GeneralPollWidgetPage(widgetId: widgetId, widgetInstance: this);
+  }
+
   GeneralPollWidget();
 }
-
 
 // Wrapper class that provides additional info about the class
 class WidgetInfo {
   final WidgetType type;
   final WidgetBase widgetInstance;
-  const WidgetInfo({
-    required this.type,
-    required this.widgetInstance
-  });
+  const WidgetInfo({required this.type, required this.widgetInstance});
 }
 
 // List of available widgets
 final List<WidgetInfo> availableWidgets = [
   WidgetInfo(
     type: WidgetType.minecraft,
-    widgetInstance: MinecraftServerFetcherWidget()
-  ),
-  
-  WidgetInfo(
-    type: WidgetType.minecraft,
-    widgetInstance: MinecraftTimeWidget()
+    widgetInstance: MinecraftServerFetcherWidget(),
   ),
 
-  WidgetInfo(
-    type: WidgetType.minecraft,
-    widgetInstance: MinecraftSignWidget()
-  ),
+  //WidgetInfo(type: WidgetType.minecraft, widgetInstance: MinecraftTimeWidget()),
+  WidgetInfo(type: WidgetType.minecraft, widgetInstance: MinecraftSignWidget()),
 
-  WidgetInfo(
-    type: WidgetType.general, 
-    widgetInstance: GeneralPollWidget()
-    )
+  // WidgetInfo(
+  //  type: WidgetType.general,
+  // widgetInstance: GeneralPollWidget()
+  // )
 ];

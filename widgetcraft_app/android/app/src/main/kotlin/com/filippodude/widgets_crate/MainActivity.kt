@@ -23,7 +23,7 @@ class MainActivity : FlutterActivity(){
         auth = Firebase.auth
 
         // Firebase Messaging Topics
-        PollFirebaseMessaging.subscribeToTopic()
+        //PollFirebaseMessaging.subscribeToTopic()
 
         // Safe to initialize your channel now
         TimeWidgetChannel(messenger, context)

@@ -3,6 +3,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:widgetcraft_app/core/widget_configs.dart';
 import 'package:widgetcraft_app/features/home/models/home_args.dart';
 import 'package:widgetcraft_app/features/home/presentation/pages/active_widgets_screen.dart';
@@ -10,11 +11,15 @@ import 'package:widgetcraft_app/features/tutorial/models/tutorial_args.dart';
 import 'package:widgetcraft_app/features/widget_options/models/widgets_options_args.dart';
 import 'package:widgetcraft_app/features/home/presentation/widgets/navbar.dart';
 
-class HomePage extends StatelessWidget{
+class HomePage extends StatelessWidget {
   final Animation<double>? animation;
   final HomeArguments arguments;
-  const HomePage({super.key, this.animation, this.arguments = const HomeArguments(HomeSectionsType.home)});
-  
+  const HomePage({
+    super.key,
+    this.animation,
+    this.arguments = const HomeArguments(HomeSectionsType.home),
+  });
+
   get onPressed => null;
 
   @override
@@ -24,20 +29,22 @@ class HomePage extends StatelessWidget{
       body: Stack(
         alignment: Alignment.center,
         children: [
-          if (arguments.section == HomeSectionsType.home) 
+          if (arguments.section == HomeSectionsType.home)
             Positioned.fill(
               child: Container(
                 width: double.infinity,
-                decoration: BoxDecoration(
-                  color: Color(0xFF8D86C9)
-                ),
+                decoration: BoxDecoration(color: Color(0xFF8D86C9)),
                 child: SlideTransition(
                   position: Tween<Offset>(
-                    begin: Offset(-1, 0), end: Offset(0, 0)
-                  ).animate(    
+                    begin: Offset(-1, 0),
+                    end: Offset(0, 0),
+                  ).animate(
                     animation != null
-                    ? CurvedAnimation(parent: animation!, curve: Curves.ease)
-                    : const AlwaysStoppedAnimation(1.0),
+                        ? CurvedAnimation(
+                          parent: animation!,
+                          curve: Curves.ease,
+                        )
+                        : const AlwaysStoppedAnimation(1.0),
                   ),
                   child: SingleChildScrollView(
                     scrollDirection: Axis.vertical,
@@ -49,21 +56,53 @@ class HomePage extends StatelessWidget{
                             widthFactor: 0.8,
                             child: Column(
                               spacing: 10,
-                              children:[ 
-                                ...availableWidgets.map((widgetInfo){
-                                return GestureDetector(
-                                  onTap: () {
-                                    Navigator.pushNamed(
-                                      context,
-                                      '/widgetoptions',
-                                      arguments: WidgetOptionsArguments(WidgetSectionsType.settings, widgetInfo, null), 
-                                    );
-                                  },
-                                  child: _homeWidgetsRow(widgetInfo: widgetInfo)
-                                );
-                              }),
-                              const SizedBox(height: 300),
-                              ]
+                              children: [
+                                ...availableWidgets.map((widgetInfo) {
+                                  return GestureDetector(
+                                    onTap: () {
+                                      Navigator.pushNamed(
+                                        context,
+                                        '/widgetoptions',
+                                        arguments: WidgetOptionsArguments(
+                                          WidgetSectionsType.settings,
+                                          widgetInfo,
+                                          null,
+                                        ),
+                                      );
+                                    },
+                                    child: _homeWidgetsRow(
+                                      widgetInfo: widgetInfo,
+                                    ),
+                                  );
+                                }),
+                                Padding(
+                                  padding: EdgeInsets.only(top: 10),
+                                  child: Container(
+                                    width: double.infinity,
+                                    alignment: Alignment.center,
+                                    padding: EdgeInsets.only(
+                                      right: 20,
+                                      left: 20,
+                                    ),
+                                    height: 60,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(8),
+                                      color: Color.fromARGB(99, 36, 32, 56),
+                                    ),
+                                    child: Text(
+                                      'Leave your ideas of more widgets on my Discord!',
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                        color: Color(0xFFF7ECE1),
+                                        fontFamily: "Poppins",
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+
+                                const SizedBox(height: 300),
+                              ],
                             ),
                           ),
                         ),
@@ -72,20 +111,23 @@ class HomePage extends StatelessWidget{
                   ),
                 ),
               ),
-            ) 
-          else if (arguments.section == HomeSectionsType.activeWidgets) 
+            )
+          else if (arguments.section == HomeSectionsType.activeWidgets)
             ActiveWidgetsPage(),
-          Navbar(animation: animation, currentPage: arguments)
-        ]
+          Navbar(animation: animation, currentPage: arguments),
+        ],
       ),
     );
   }
 
-  AppBar appBar({required BuildContext context, required HomeArguments currentPage}) {
+  AppBar appBar({
+    required BuildContext context,
+    required HomeArguments currentPage,
+  }) {
     String text = "";
-    if(currentPage.section == HomeSectionsType.home){
+    if (currentPage.section == HomeSectionsType.home) {
       text = 'Widgets Selection';
-    } else if (currentPage.section == HomeSectionsType.activeWidgets){
+    } else if (currentPage.section == HomeSectionsType.activeWidgets) {
       text = 'Edit Active Widgets';
     }
     return AppBar(
@@ -94,8 +136,8 @@ class HomePage extends StatelessWidget{
         style: TextStyle(
           color: Color(0xFFF7ECE1),
           fontSize: 18,
-          fontWeight: FontWeight.bold
-        )
+          fontWeight: FontWeight.bold,
+        ),
       ),
       backgroundColor: Color(0xFF242038),
       centerTitle: true,
@@ -106,7 +148,7 @@ class HomePage extends StatelessWidget{
             Navigator.pushNamed(
               context,
               '/tutorialpage',
-              arguments: TutorialPageArgs(section: TutorialPageType.help)
+              arguments: TutorialPageArgs(section: TutorialPageType.help),
             );
           },
           child: Padding(
@@ -117,11 +159,9 @@ class HomePage extends StatelessWidget{
               alignment: Alignment.center - Alignment(0.2, 0),
               decoration: BoxDecoration(
                 color: Colors.transparent,
-                borderRadius: BorderRadius.circular(5)
+                borderRadius: BorderRadius.circular(5),
               ),
-              child: SvgPicture.asset(
-                "assets/icons/Question.svg",
-              ),
+              child: SvgPicture.asset("assets/icons/Question.svg"),
             ),
           ),
         ),
@@ -143,7 +183,7 @@ class HomePage extends StatelessWidget{
     );
   }
 
-  Container _homeWidgetsRow({required WidgetInfo widgetInfo}){
+  Container _homeWidgetsRow({required WidgetInfo widgetInfo}) {
     return Container(
       height: 160,
       decoration: BoxDecoration(
@@ -157,7 +197,6 @@ class HomePage extends StatelessWidget{
             offset: Offset(2, 4),
           ),
         ],
-      
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(16),
@@ -167,56 +206,57 @@ class HomePage extends StatelessWidget{
               image: AssetImage(widgetInfo.widgetInstance.previewImagePath),
               fit: BoxFit.cover,
               opacity: 1,
-
-            )
+            ),
           ),
           // BACKGROUND FILTER == CRASH?!?!
           child: //BackdropFilter(
-            //filter: ImageFilter.blur(sigmaX: 3, sigmaY: 3),
-            //child:
-             Column(
-              children: [
-                Flexible( // Only used inside Column Or Row
-                  flex: 8,
-                  child: Container(
-                    decoration: BoxDecoration(),
-                    alignment: Alignment.topLeft,
-             
-                  ),
-                ), 
-                Flexible(
-                  flex: 2,
-                  child: Container(
-                  
-                    decoration: BoxDecoration(
-                    ),
-                    child: Row(
-                      children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.only(topRight: Radius.circular(10)),
-                          child: Container(
-                            height: double.infinity,
-                            decoration: BoxDecoration(
-                              color: Color(0xFF242038),
+          //filter: ImageFilter.blur(sigmaX: 3, sigmaY: 3),
+          //child:
+          Column(
+            children: [
+              Flexible(
+                // Only used inside Column Or Row
+                flex: 8,
+                child: Container(
+                  decoration: BoxDecoration(),
+                  alignment: Alignment.topLeft,
+                ),
+              ),
+              Flexible(
+                flex: 2,
+                child: Container(
+                  decoration: BoxDecoration(),
+                  child: Row(
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.only(
+                          topRight: Radius.circular(10),
+                        ),
+                        child: Container(
+                          height: double.infinity,
+                          decoration: BoxDecoration(color: Color(0xFF242038)),
+                          alignment: Alignment.center,
+                          child: Padding(
+                            padding: const EdgeInsets.only(
+                              left: 8.0,
+                              right: 8.0,
                             ),
-                            alignment: Alignment.center,
-                            child: Padding(
-                              padding: const EdgeInsets.only(left: 8.0, right: 8.0),
-                              child: Text(widgetInfo.widgetInstance.title, 
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  color: Color(0xFFF7ECE1),
-                                  fontFamily: "Poppins",
-                                  fontWeight: FontWeight.bold
-                                ),
+                            child: Text(
+                              widgetInfo.widgetInstance.title,
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: Color(0xFFF7ECE1),
+                                fontFamily: "Poppins",
+                                fontWeight: FontWeight.bold,
                               ),
                             ),
                           ),
                         ),
+                      ),
 
-                        Spacer(),
+                      Spacer(),
 
-                        /*ClipRRect(
+                      /*ClipRRect(
                           borderRadius: BorderRadius.only(topLeft: Radius.circular(5)),
                           child: Container(
                             height: double.infinity,
@@ -236,12 +276,12 @@ class HomePage extends StatelessWidget{
                             ),
                           ),
                         )*/
-                      ],
-                    ),
+                    ],
                   ),
-                )
-              ],
-            ),
+                ),
+              ),
+            ],
+          ),
           //),
         ),
       ),

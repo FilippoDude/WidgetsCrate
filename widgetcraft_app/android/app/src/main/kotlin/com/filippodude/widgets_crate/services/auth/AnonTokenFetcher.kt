@@ -6,10 +6,6 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.RequestBody.Companion.toRequestBody
 import java.io.IOException
 
-data class ClientData(
-    val poll: String,
-)
-
 data class ServerData(
     val uid: String,
     val token: String,
@@ -23,10 +19,8 @@ class AnonTokenFetcherApiClient {
         fun onDataFetched(serverData: ServerData?)
     }
 
-    fun getDataOfServer(clientData: ClientData, callback: DataCallback) {
-        val jsonSendAdapter = moshi.adapter(ClientData::class.java)
-        val requestBody = jsonSendAdapter.toJson(clientData).toRequestBody("application/json; charset=utf-8".toMediaType())
-        val request = Request.Builder().url(ANON_TOKEN_FETCHER_URL).post(requestBody).build()
+    fun getDataOfServer( callback: DataCallback) {
+        val request = Request.Builder().url(ANON_TOKEN_FETCHER_URL).get().build()
 
         client.newCall(request).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {
