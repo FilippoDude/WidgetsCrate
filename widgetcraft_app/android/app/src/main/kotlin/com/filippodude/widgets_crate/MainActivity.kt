@@ -11,7 +11,7 @@ import com.filippodude.widgets_crate.widgets.general_poll.WidgetChannel as Gener
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 
-const val DEVELOPMENT_MODE = false
+const val DEVELOPMENT_MODE = true
 
 lateinit var auth: FirebaseAuth
 class MainActivity : FlutterActivity(){

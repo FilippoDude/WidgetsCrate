@@ -1,4 +1,5 @@
 package com.filippodude.widgets_crate.services.auth
+import com.filippodude.widgets_crate.ApiEndpoints
 import okhttp3.*
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
@@ -20,7 +21,7 @@ class AnonTokenFetcherApiClient {
     }
 
     fun getDataOfServer( callback: DataCallback) {
-        val request = Request.Builder().url(ANON_TOKEN_FETCHER_URL).get().build()
+        val request = Request.Builder().url(ApiEndpoints.ANON_TOKEN_FETCHER_URL).get().build()
 
         client.newCall(request).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {

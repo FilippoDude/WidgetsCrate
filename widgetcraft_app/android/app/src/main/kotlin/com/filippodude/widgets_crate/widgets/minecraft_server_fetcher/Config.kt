@@ -1,6 +1,7 @@
 package com.filippodude.widgets_crate.widgets.minecraft_server_fetcher
 import android.content.Context
 import androidx.datastore.core.DataStore
+import com.filippodude.widgets_crate.ApiEndpoints
 import com.filippodude.widgets_crate.DEVELOPMENT_MODE
 import com.filippodude.widgets_crate.widgets.base.BaseDefaultDatastoreRepository
 import com.filippodude.widgets_crate.widgets.BaseWidgetState
@@ -17,7 +18,7 @@ object WidgetData{
     // General
     const val CHANNEL_IDENTIFIER = "com.filippodude.widgets_crate.widgets/minecraft_server_fetcher"
     const val DATASTORE_FILE_IDENTIFIER = "MINECRAFT_SERVER_FETCHER_WIDGET_"
-    val SERVER_INFO_API = if(DEVELOPMENT_MODE) "https://privatetesting.filippodude.cc/widgets/minecraft" else "https://widgetcraftappapi.filippodude.cc/widgets/minecraft"
+    val SERVER_INFO_API = ApiEndpoints.Widgets.MINECRAFT
 
     // Default Widget State
     val DEFAULT_STATE = BaseWidgetState(
