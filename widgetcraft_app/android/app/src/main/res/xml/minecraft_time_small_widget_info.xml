@@ -1,6 +1,0 @@
-<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:resizeMode="horizontal|vertical"
-    android:updatePeriodMillis="1800000"
-    android:label="@string/minecraft_time_widget_label"
-    android:previewImage="@drawable/widgets_minecraft_time_background_0_night">
-</appwidget-provider>
