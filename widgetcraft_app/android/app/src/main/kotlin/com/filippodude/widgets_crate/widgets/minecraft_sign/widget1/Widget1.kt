@@ -24,6 +24,7 @@ import com.filippodude.widgets_crate.utils.FixedFourRowBitmapProvider
 import com.filippodude.widgets_crate.widgets.base.widget1.BaseWidget1
 import com.filippodude.widgets_crate.widgets.minecraft_sign.WidgetData
 import com.filippodude.widgets_crate.widgets.minecraft_sign.WidgetInnerState
+import com.filippodude.widgets_crate.widgets.minecraft_sign.getColorFromInnerState
 import java.util.Calendar
 
 class Widget1 : GlanceAppWidget() {
@@ -39,6 +40,7 @@ class Widget1 : GlanceAppWidget() {
       context = context,
       rowTexts = listOf(innerState.row1, innerState.row2, innerState.row3, innerState.row4),
       fontResId = R.font.minecraft_regular,
+        textColor = getColorFromInnerState(innerState),
       widthDp = size.width.value,
       heightDp = size.height.value
     )
@@ -48,6 +50,7 @@ class Widget1 : GlanceAppWidget() {
               context = context,
               rowMode = FixedFourRowBitmapProvider.RowMode.TWO_BIG_ROWS,
               rowTexts = listOf(innerState.row1, innerState.row2),
+              textColor = getColorFromInnerState(innerState),
               fontResId = R.font.minecraft_regular,
               widthDp = size.width.value,
               heightDp = size.height.value
@@ -59,6 +62,7 @@ class Widget1 : GlanceAppWidget() {
               rowMode = FixedFourRowBitmapProvider.RowMode.THREE_ROWS,
               rowTexts = listOf(innerState.row1, innerState.row2, innerState.row3),
               fontResId = R.font.minecraft_regular,
+              textColor = getColorFromInnerState(innerState),
               widthDp = size.width.value,
               heightDp = size.height.value
           )
@@ -68,6 +72,7 @@ class Widget1 : GlanceAppWidget() {
               context = context,
               rowMode = FixedFourRowBitmapProvider.RowMode.ONE_ROW,
               rowTexts = listOf(innerState.row1),
+              textColor = getColorFromInnerState(innerState),
               fontResId = R.font.minecraft_regular,
               widthDp = size.width.value,
               heightDp = size.height.value

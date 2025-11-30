@@ -38,12 +38,13 @@ data class MinecraftServerFetcherWidgetState(
 
 @Serializable
 data class MinecraftSignWidgetState(
-    val backgroundId: Int,
-    val row1: String,
-    val row2: String,
-    val row3: String,
-    val row4: String,
-    val rowsNumber: Int
+    val backgroundId: Int = 0,
+    val row1: String = "",
+    val row2: String = "",
+    val row3: String = "",
+    val row4: String = "",
+    val rowsNumber: Int = 0,
+    val textColor: String = "",
 ): InnerState
 
 @Serializable

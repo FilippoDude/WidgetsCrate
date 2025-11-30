@@ -1,5 +1,6 @@
 package com.filippodude.widgets_crate.widgets.minecraft_sign
 import android.content.Context
+import androidx.compose.ui.graphics.Color
 import androidx.datastore.core.DataStore
 import com.filippodude.widgets_crate.widgets.base.BaseDefaultDatastoreRepository
 import com.filippodude.widgets_crate.widgets.BaseWidgetState
@@ -22,14 +23,7 @@ object WidgetData{
         false,
         false,
         false,
-        WidgetInnerState(
-            backgroundId = 0,
-            row1 = "",
-            row2 = "",
-            row3 = "",
-            row4 = "",
-            rowsNumber = 0
-        )
+        WidgetInnerState()
     )
 
     object ChannelKeys{
@@ -39,6 +33,7 @@ object WidgetData{
         const val ROW_3 = "row_3"
         const val ROW_4 = "row_4"
         const val ROWS_NUMBER = "rows_number"
+        const val TEXT_COLOR = "text_color"
     }
 }
 
@@ -50,6 +45,7 @@ fun stateToChannelArguments(state: BaseWidgetState): Map<String, Any> {
         WidgetData.ChannelKeys.ROW_3 to getInnerState(state).row3,
         WidgetData.ChannelKeys.ROW_4 to getInnerState(state).row4,
         WidgetData.ChannelKeys.ROWS_NUMBER to getInnerState(state).rowsNumber,
+        WidgetData.ChannelKeys.TEXT_COLOR to getInnerState(state).textColor,
 
     )
 }
@@ -60,6 +56,7 @@ fun channelArgumentsToState(call: MethodCall, state: BaseWidgetState): BaseWidge
     val row3 = call.argument<String>(WidgetData.ChannelKeys.ROW_3)
     val row4 = call.argument<String>(WidgetData.ChannelKeys.ROW_4)
     val rowsNumber = call.argument<Int>(WidgetData.ChannelKeys.ROWS_NUMBER)
+    val textColor = call.argument<String>(WidgetData.ChannelKeys.TEXT_COLOR)
 
     return state.copy(
         innerState = getInnerState(state).copy(
@@ -69,7 +66,23 @@ fun channelArgumentsToState(call: MethodCall, state: BaseWidgetState): BaseWidge
             row3 = row3 ?: getInnerState(state).row3,
             row4 = row4 ?: getInnerState(state).row4,
             rowsNumber = rowsNumber ?: getInnerState(state).rowsNumber,
-
+            textColor = textColor ?: getInnerState(state).textColor,
         )
     )
+}
+
+fun getColorFromInnerState(state: WidgetInnerState): Int{
+    return when (state.textColor.lowercase()) {
+
+        "white"  -> 0xFFFFFFFF.toInt()
+        "black"  -> 0xFF000000.toInt()
+        "red"    -> 0xFFFF0000.toInt()
+        "blue"   -> 0xFF0000FF.toInt()
+
+        // Gold and orange (same as above but as ints)
+        "gold"   -> 0xFFFFD700.toInt()
+        "orange" -> 0xFFFFA500.toInt()
+
+        else     -> 0xFFFFFFFF.toInt() // default white
+    }
 }

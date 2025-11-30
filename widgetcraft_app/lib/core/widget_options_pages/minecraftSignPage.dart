@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:widgetcraft_app/core/widget_configs.dart';
 import 'package:widgetcraft_app/core/widget_options_pages/shared_components/default_appbar.dart';
 import 'package:widgetcraft_app/core/widget_options_pages/shared_components/form/background_radio.dart';
+import 'package:widgetcraft_app/core/widget_options_pages/shared_components/form/string_radio.dart';
 import 'package:widgetcraft_app/core/widget_options_pages/shared_components/form/text_input.dart';
 import 'package:widgetcraft_app/core/widget_options_pages/shared_components/form/updatetime_radio.dart';
 import 'package:widgetcraft_app/features/widget_options/services/android/default_widget_service.dart';
@@ -178,6 +179,7 @@ class SignRowsElement extends StatefulWidget {
 
 class _SignRowsElementState extends State<SignRowsElement> {
   int rowsNumber = 0;
+  String textColor = "";
 
   @override
   void initState() {
@@ -188,6 +190,13 @@ class _SignRowsElementState extends State<SignRowsElement> {
         rowsNumber = widget.widgetInstance.possibleRows[0];
       } else {
         rowsNumber =
+            widget.androidData[widget.widgetInstance.channelKeys.rowsNumber];
+      }
+
+      if (textColor.isEmpty) {
+        textColor = widget.widgetInstance.possibleColors[0];
+      } else {
+        textColor =
             widget.androidData[widget.widgetInstance.channelKeys.rowsNumber];
       }
     });
@@ -206,6 +215,7 @@ class _SignRowsElementState extends State<SignRowsElement> {
             fontSize: 16,
           ),
         ),
+
         UpdatetimeRadio(
           buttons: widget.widgetInstance.possibleRows,
           defaultValueFunction: () async {
@@ -339,6 +349,47 @@ class _SignRowsElementState extends State<SignRowsElement> {
             },
           ),
         ],
+        Padding(
+          padding: EdgeInsetsGeometry.only(top: 10),
+          child: const Text(
+            "Text color",
+            style: TextStyle(
+              color: Colors.white,
+              fontFamily: "Poppins",
+              fontWeight: FontWeight.bold,
+              fontSize: 16,
+            ),
+          ),
+        ),
+        StringRadio(
+          buttons: widget.widgetInstance.possibleColors,
+          defaultValueFunction: () async {
+            return widget.androidData[widget
+                .widgetInstance
+                .channelKeys
+                .textColor];
+          },
+          callbackFunction: ({required String selectedString}) async {
+            // get new rows number
+            widget.androidData[widget.widgetInstance.channelKeys.textColor] =
+                selectedString;
+            if (widget.widgetId != null) {
+              DefaultWidgetAndroidService.sendToAndroid(
+                channel: widget.channel,
+                newDefaults: widget.androidData,
+                widgetId: widget.widgetId!,
+              );
+            } else {
+              DefaultWidgetAndroidService.sendDefaultsToAndroid(
+                channel: widget.channel,
+                newDefaults: widget.androidData,
+              );
+            }
+            setState(() {
+              textColor = selectedString;
+            });
+          },
+        ),
       ],
     );
   }

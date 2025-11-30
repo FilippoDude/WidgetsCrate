@@ -146,6 +146,7 @@ class MinecraftSignChannelKeys {
   final String row3;
   final String row4;
   final String rowsNumber;
+  final String textColor;
   MinecraftSignChannelKeys({
     required this.row1,
     required this.row2,
@@ -153,6 +154,7 @@ class MinecraftSignChannelKeys {
     required this.row4,
     required this.rowsNumber,
     required this.backgroundId,
+    required this.textColor,
   });
 }
 
@@ -177,9 +179,18 @@ class MinecraftSignWidget implements WidgetBase {
     row3: "row_3",
     row4: "row_4",
     rowsNumber: "rows_number",
+    textColor: "text_color",
   );
 
   final List<int> possibleRows = [4, 3, 2, 1];
+  final List<String> possibleColors = [
+    "White",
+    "Black",
+    "Red",
+    "Blue",
+    "Gold",
+    "Orange",
+  ];
   final List<String> backgrounds = [
     "assets/images/widgets_minecraft_sign_background_0.png",
   ];
