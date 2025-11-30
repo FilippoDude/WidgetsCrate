@@ -12,7 +12,9 @@ import androidx.glance.ImageProvider
 object FixedFourRowBitmapProvider {
     enum class RowMode {
         FOUR_ROWS,
-        TWO_BIG_ROWS
+        TWO_BIG_ROWS,
+        THREE_ROWS,
+        ONE_ROW
     }
     fun fromRows(
         context: Context,
@@ -73,6 +75,40 @@ object FixedFourRowBitmapProvider {
                 val startY = (heightPx - totalTextHeight) / 2f
 
                 for (i in 0 until 2) {
+                    val text = rowTexts[i]
+                    val centerY = startY + rowHeight * i + rowHeight / 2
+                    val textBounds = Rect()
+                    paint.getTextBounds(text, 0, text.length, textBounds)
+                    val textHeight = textBounds.height()
+                    val baselineY = centerY + textHeight / 2f
+                    canvas.drawText(text, widthPx / 2f + horizontalOffsetPx, baselineY, paint)
+                }
+            }
+            RowMode.ONE_ROW -> {
+                require(rowTexts.size == 1) { "Exactly 2 rows are required for TWO_BIG_ROWS mode." }
+                val rowHeight = heightPx / 1f
+                paint.textSize = rowHeight * 0.7f
+                val totalTextHeight = 1 * rowHeight
+                val startY = (heightPx - totalTextHeight) / 2f
+
+                for (i in 0 until 1) {
+                    val text = rowTexts[i]
+                    val centerY = startY + rowHeight * i + rowHeight / 2
+                    val textBounds = Rect()
+                    paint.getTextBounds(text, 0, text.length, textBounds)
+                    val textHeight = textBounds.height()
+                    val baselineY = centerY + textHeight / 2f
+                    canvas.drawText(text, widthPx / 2f + horizontalOffsetPx, baselineY, paint)
+                }
+            }
+            RowMode.THREE_ROWS -> {
+                require(rowTexts.size == 3) { "Exactly 2 rows are required for TWO_BIG_ROWS mode." }
+                val rowHeight = heightPx / 3.5f
+                paint.textSize = rowHeight * 0.7f
+                val totalTextHeight = 3 * rowHeight
+                val startY = (heightPx - totalTextHeight) / 2f
+
+                for (i in 0 until 3) {
                     val text = rowTexts[i]
                     val centerY = startY + rowHeight * i + rowHeight / 2
                     val textBounds = Rect()

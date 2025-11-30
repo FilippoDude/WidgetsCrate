@@ -8,18 +8,21 @@ import 'package:widgetcraft_app/core/widget_options_pages/shared_components/form
 import 'package:widgetcraft_app/core/widget_options_pages/shared_components/form/updatetime_radio.dart';
 import 'package:widgetcraft_app/features/widget_options/services/android/default_widget_service.dart';
 
-
-class MinecraftSignWidgetPage extends StatefulWidget{
+class MinecraftSignWidgetPage extends StatefulWidget {
   final MinecraftSignWidget widgetInstance;
   final int? widgetId;
-  
-  const MinecraftSignWidgetPage({super.key, required this.widgetId, required this.widgetInstance});
+
+  const MinecraftSignWidgetPage({
+    super.key,
+    required this.widgetId,
+    required this.widgetInstance,
+  });
   @override
-  State<MinecraftSignWidgetPage> createState() => _MinecraftSignWidgetPageState();
+  State<MinecraftSignWidgetPage> createState() =>
+      _MinecraftSignWidgetPageState();
 }
 
-class _MinecraftSignWidgetPageState extends State<MinecraftSignWidgetPage>{
-
+class _MinecraftSignWidgetPageState extends State<MinecraftSignWidgetPage> {
   @override
   void initState() {
     super.initState();
@@ -29,7 +32,15 @@ class _MinecraftSignWidgetPageState extends State<MinecraftSignWidgetPage>{
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.transparent,
-      appBar: defaultAppbar(context: context, title: widget.widgetInstance.title, id: widget.widgetId, addWidgetFunction: () => DefaultWidgetAndroidService.sendAddWidgetToAndroid(channel: widget.widgetInstance.channel)),
+      appBar: defaultAppbar(
+        context: context,
+        title: widget.widgetInstance.title,
+        id: widget.widgetId,
+        addWidgetFunction:
+            () => DefaultWidgetAndroidService.sendAddWidgetToAndroid(
+              channel: widget.widgetInstance.channel,
+            ),
+      ),
       body: Container(
         width: double.infinity,
         child: SingleChildScrollView(
@@ -41,43 +52,79 @@ class _MinecraftSignWidgetPageState extends State<MinecraftSignWidgetPage>{
                 child: Padding(
                   padding: const EdgeInsets.only(top: 8.0),
                   child: FutureBuilder(
-                    future: widget.widgetId == null ? DefaultWidgetAndroidService.getWidgetsDefaults(channel: widget.widgetInstance.channel) : DefaultWidgetAndroidService.getWidgetData(channel: widget.widgetInstance.channel, widgetId: widget.widgetId!),
+                    future:
+                        widget.widgetId == null
+                            ? DefaultWidgetAndroidService.getWidgetsDefaults(
+                              channel: widget.widgetInstance.channel,
+                            )
+                            : DefaultWidgetAndroidService.getWidgetData(
+                              channel: widget.widgetInstance.channel,
+                              widgetId: widget.widgetId!,
+                            ),
                     builder: (context, snapshot) {
                       if (snapshot.connectionState == ConnectionState.waiting) {
                         return const Center(child: CircularProgressIndicator());
-                      } else if (snapshot.hasError || !mounted || !snapshot.hasData || (snapshot.data == null || snapshot.data!.isEmpty)) {
+                      } else if (snapshot.hasError ||
+                          !mounted ||
+                          !snapshot.hasData ||
+                          (snapshot.data == null || snapshot.data!.isEmpty)) {
                         Navigator.pop(context);
-                        return const SizedBox(); 
+                        return const SizedBox();
                       }
-                      
+
                       final androidData = snapshot.data!;
 
                       return Column(
                         children: [
                           const Text(
-                            "BACKGROUND", 
+                            "BACKGROUND",
                             style: TextStyle(
-                            color: Colors.white,
-                            fontFamily: "Poppins",
-                            fontWeight: FontWeight.bold,
-                            fontSize: 16
-                          )),
+                              color: Colors.white,
+                              fontFamily: "Poppins",
+                              fontWeight: FontWeight.bold,
+                              fontSize: 16,
+                            ),
+                          ),
                           Padding(
                             padding: const EdgeInsets.only(top: 8.0),
                             child: BackgroundRadio(
-                              backgrounds: widget.widgetInstance.backgrounds, 
-                              defaultValueFunction: () async {return androidData[widget.widgetInstance.channelKeys.backgroundId];},
-                              callbackFunction: ({required int backgroundId}) async {
-                                androidData[widget.widgetInstance.channelKeys.backgroundId] = backgroundId;
-                                if(widget.widgetId != null){
-                                  await DefaultWidgetAndroidService.sendToAndroid(channel: widget.widgetInstance.channel, newDefaults: androidData, widgetId: widget.widgetId!);
+                              backgrounds: widget.widgetInstance.backgrounds,
+                              defaultValueFunction: () async {
+                                return androidData[widget
+                                    .widgetInstance
+                                    .channelKeys
+                                    .backgroundId];
+                              },
+                              callbackFunction: ({
+                                required int backgroundId,
+                              }) async {
+                                androidData[widget
+                                        .widgetInstance
+                                        .channelKeys
+                                        .backgroundId] =
+                                    backgroundId;
+                                if (widget.widgetId != null) {
+                                  await DefaultWidgetAndroidService.sendToAndroid(
+                                    channel: widget.widgetInstance.channel,
+                                    newDefaults: androidData,
+                                    widgetId: widget.widgetId!,
+                                  );
                                 } else {
-                                  await DefaultWidgetAndroidService.sendDefaultsToAndroid(channel: widget.widgetInstance.channel,newDefaults: androidData);
+                                  await DefaultWidgetAndroidService.sendDefaultsToAndroid(
+                                    channel: widget.widgetInstance.channel,
+                                    newDefaults: androidData,
+                                  );
                                 }
-                            }),
+                              },
+                            ),
                           ),
-                          SignRowsElement(channel: widget.widgetInstance.channel, widgetInstance: widget.widgetInstance, widgetId: widget.widgetId, androidData: androidData),
-                                
+                          SignRowsElement(
+                            channel: widget.widgetInstance.channel,
+                            widgetInstance: widget.widgetInstance,
+                            widgetId: widget.widgetId,
+                            androidData: androidData,
+                          ),
+
                           /*Container(
                             width: 200,
                             height: 36,
@@ -96,15 +143,13 @@ class _MinecraftSignWidgetPageState extends State<MinecraftSignWidgetPage>{
                               ),
                             ),
                           ),*/
-                          const SizedBox(
-                            height: 300,
-                          )
+                          const SizedBox(height: 300),
                         ],
                       );
-                    }
+                    },
                   ),
                 ),
-              )
+              ),
             ],
           ),
         ),
@@ -113,29 +158,37 @@ class _MinecraftSignWidgetPageState extends State<MinecraftSignWidgetPage>{
   }
 }
 
-class SignRowsElement extends StatefulWidget{
+class SignRowsElement extends StatefulWidget {
   final MethodChannel channel;
   final MinecraftSignWidget widgetInstance;
   final int? widgetId;
   final Map<String, dynamic> androidData;
 
-  const SignRowsElement({super.key, required this.channel, required this.widgetInstance, required this.widgetId, required this.androidData});
+  const SignRowsElement({
+    super.key,
+    required this.channel,
+    required this.widgetInstance,
+    required this.widgetId,
+    required this.androidData,
+  });
 
   @override
   State<StatefulWidget> createState() => _SignRowsElementState();
 }
 
-class _SignRowsElementState extends State<SignRowsElement>{
+class _SignRowsElementState extends State<SignRowsElement> {
   int rowsNumber = 0;
 
   @override
   void initState() {
     super.initState();
     setState(() {
-      if(widget.androidData[widget.widgetInstance.channelKeys.rowsNumber] == 0){
+      if (widget.androidData[widget.widgetInstance.channelKeys.rowsNumber] ==
+          0) {
         rowsNumber = widget.widgetInstance.possibleRows[0];
       } else {
-        rowsNumber = widget.androidData[widget.widgetInstance.channelKeys.rowsNumber];
+        rowsNumber =
+            widget.androidData[widget.widgetInstance.channelKeys.rowsNumber];
       }
     });
   }
@@ -145,83 +198,145 @@ class _SignRowsElementState extends State<SignRowsElement>{
     return Column(
       children: [
         const Text(
-          "Rows number", 
+          "Rows number",
           style: TextStyle(
-          color: Colors.white,
-          fontFamily: "Poppins",
-          fontWeight: FontWeight.bold,
-          fontSize: 16
-        )),
+            color: Colors.white,
+            fontFamily: "Poppins",
+            fontWeight: FontWeight.bold,
+            fontSize: 16,
+          ),
+        ),
         UpdatetimeRadio(
           buttons: widget.widgetInstance.possibleRows,
-          defaultValueFunction: () async {return widget.androidData[widget.widgetInstance.channelKeys.rowsNumber];},
-          callbackFunction: ({required int updateTime}) async { // get new rows number
-            widget.androidData[widget.widgetInstance.channelKeys.rowsNumber] = updateTime;
-            if(widget.widgetId != null){
-              DefaultWidgetAndroidService.sendToAndroid(channel: widget.channel, newDefaults: widget.androidData, widgetId: widget.widgetId!);
+          defaultValueFunction: () async {
+            return widget.androidData[widget
+                .widgetInstance
+                .channelKeys
+                .rowsNumber];
+          },
+          callbackFunction: ({required int updateTime}) async {
+            // get new rows number
+            widget.androidData[widget.widgetInstance.channelKeys.rowsNumber] =
+                updateTime;
+            if (widget.widgetId != null) {
+              DefaultWidgetAndroidService.sendToAndroid(
+                channel: widget.channel,
+                newDefaults: widget.androidData,
+                widgetId: widget.widgetId!,
+              );
             } else {
-              DefaultWidgetAndroidService.sendDefaultsToAndroid(channel: widget.channel, newDefaults: widget.androidData);
+              DefaultWidgetAndroidService.sendDefaultsToAndroid(
+                channel: widget.channel,
+                newDefaults: widget.androidData,
+              );
             }
-            setState(() {rowsNumber = updateTime;});
-        }),
+            setState(() {
+              rowsNumber = updateTime;
+            });
+          },
+        ),
 
         const Text(
-          "Text Rows", 
+          "Text Rows",
           style: TextStyle(
-          color: Colors.white,
-          fontFamily: "Poppins",
-          fontWeight: FontWeight.bold,
-          fontSize: 16
-        )),
+            color: Colors.white,
+            fontFamily: "Poppins",
+            fontWeight: FontWeight.bold,
+            fontSize: 16,
+          ),
+        ),
         CustomTextInput(
           defaultTextEditingController: TextEditingController(),
           hintText: "Row 1",
-          defaultValueFunction: () async {return widget.androidData[widget.widgetInstance.channelKeys.row1];},
+          defaultValueFunction: () async {
+            return widget.androidData[widget.widgetInstance.channelKeys.row1];
+          },
           callbackFunction: ({required String text}) async {
             widget.androidData[widget.widgetInstance.channelKeys.row1] = text;
-            if(widget.widgetId != null){
-              await DefaultWidgetAndroidService.sendToAndroid(channel: widget.channel, newDefaults: widget.androidData, widgetId: widget.widgetId!);
+            if (widget.widgetId != null) {
+              await DefaultWidgetAndroidService.sendToAndroid(
+                channel: widget.channel,
+                newDefaults: widget.androidData,
+                widgetId: widget.widgetId!,
+              );
             } else {
-              await DefaultWidgetAndroidService.sendDefaultsToAndroid(channel: widget.channel, newDefaults: widget.androidData);
-          }
-        }),
-        CustomTextInput(
-          defaultTextEditingController: TextEditingController(),
-          hintText: "Row 2",
-          defaultValueFunction: () async {return widget.androidData[widget.widgetInstance.channelKeys.row2];},
-          callbackFunction: ({required String text}) async {
-            widget.androidData[widget.widgetInstance.channelKeys.row2] = text;
-            if(widget.widgetId != null){
-              await DefaultWidgetAndroidService.sendToAndroid(channel: widget.channel, newDefaults: widget.androidData, widgetId: widget.widgetId!);
-            } else {
-              await DefaultWidgetAndroidService.sendDefaultsToAndroid(channel: widget.channel, newDefaults: widget.androidData);
-          }
-        }),
+              await DefaultWidgetAndroidService.sendDefaultsToAndroid(
+                channel: widget.channel,
+                newDefaults: widget.androidData,
+              );
+            }
+          },
+        ),
+        if (rowsNumber > 1) ...[
+          CustomTextInput(
+            defaultTextEditingController: TextEditingController(),
+            hintText: "Row 2",
+            defaultValueFunction: () async {
+              return widget.androidData[widget.widgetInstance.channelKeys.row2];
+            },
+            callbackFunction: ({required String text}) async {
+              widget.androidData[widget.widgetInstance.channelKeys.row2] = text;
+              if (widget.widgetId != null) {
+                await DefaultWidgetAndroidService.sendToAndroid(
+                  channel: widget.channel,
+                  newDefaults: widget.androidData,
+                  widgetId: widget.widgetId!,
+                );
+              } else {
+                await DefaultWidgetAndroidService.sendDefaultsToAndroid(
+                  channel: widget.channel,
+                  newDefaults: widget.androidData,
+                );
+              }
+            },
+          ),
+        ],
         if (rowsNumber > 2) ...[
           CustomTextInput(
             defaultTextEditingController: TextEditingController(),
             hintText: "Row 3",
-            defaultValueFunction: () async {return widget.androidData[widget.widgetInstance.channelKeys.row3];},
+            defaultValueFunction: () async {
+              return widget.androidData[widget.widgetInstance.channelKeys.row3];
+            },
             callbackFunction: ({required String text}) async {
               widget.androidData[widget.widgetInstance.channelKeys.row3] = text;
-              if(widget.widgetId != null){
-                await DefaultWidgetAndroidService.sendToAndroid(channel: widget.channel, newDefaults: widget.androidData, widgetId: widget.widgetId!);
+              if (widget.widgetId != null) {
+                await DefaultWidgetAndroidService.sendToAndroid(
+                  channel: widget.channel,
+                  newDefaults: widget.androidData,
+                  widgetId: widget.widgetId!,
+                );
               } else {
-                await DefaultWidgetAndroidService.sendDefaultsToAndroid(channel: widget.channel, newDefaults: widget.androidData);
-            }
-          }),
+                await DefaultWidgetAndroidService.sendDefaultsToAndroid(
+                  channel: widget.channel,
+                  newDefaults: widget.androidData,
+                );
+              }
+            },
+          ),
+        ],
+        if (rowsNumber > 3) ...[
           CustomTextInput(
             defaultTextEditingController: TextEditingController(),
             hintText: "Row 4",
-            defaultValueFunction: () async {return widget.androidData[widget.widgetInstance.channelKeys.row4];},
+            defaultValueFunction: () async {
+              return widget.androidData[widget.widgetInstance.channelKeys.row4];
+            },
             callbackFunction: ({required String text}) async {
               widget.androidData[widget.widgetInstance.channelKeys.row4] = text;
-              if(widget.widgetId != null){
-                await DefaultWidgetAndroidService.sendToAndroid(channel: widget.channel, newDefaults: widget.androidData, widgetId: widget.widgetId!);
+              if (widget.widgetId != null) {
+                await DefaultWidgetAndroidService.sendToAndroid(
+                  channel: widget.channel,
+                  newDefaults: widget.androidData,
+                  widgetId: widget.widgetId!,
+                );
               } else {
-                await DefaultWidgetAndroidService.sendDefaultsToAndroid(channel: widget.channel, newDefaults: widget.androidData);
-            }
-          }
+                await DefaultWidgetAndroidService.sendDefaultsToAndroid(
+                  channel: widget.channel,
+                  newDefaults: widget.androidData,
+                );
+              }
+            },
           ),
         ],
       ],

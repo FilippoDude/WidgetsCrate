@@ -42,16 +42,38 @@ class Widget1 : GlanceAppWidget() {
       widthDp = size.width.value,
       heightDp = size.height.value
     )
-    if(innerState.rowsNumber == 2){
-      image = FixedFourRowBitmapProvider.fromRows(
-        context = context,
-        rowMode = FixedFourRowBitmapProvider.RowMode.TWO_BIG_ROWS,
-        rowTexts = listOf(innerState.row1, innerState.row2),
-        fontResId = R.font.minecraft_regular,
-        widthDp = size.width.value,
-        heightDp = size.height.value
-      )
-    }
+  when (innerState.rowsNumber) {
+      2 -> {
+          image = FixedFourRowBitmapProvider.fromRows(
+              context = context,
+              rowMode = FixedFourRowBitmapProvider.RowMode.TWO_BIG_ROWS,
+              rowTexts = listOf(innerState.row1, innerState.row2),
+              fontResId = R.font.minecraft_regular,
+              widthDp = size.width.value,
+              heightDp = size.height.value
+          )
+      }
+      3 -> {
+          image = FixedFourRowBitmapProvider.fromRows(
+              context = context,
+              rowMode = FixedFourRowBitmapProvider.RowMode.THREE_ROWS,
+              rowTexts = listOf(innerState.row1, innerState.row2, innerState.row3),
+              fontResId = R.font.minecraft_regular,
+              widthDp = size.width.value,
+              heightDp = size.height.value
+          )
+      }
+      1 -> {
+          image = FixedFourRowBitmapProvider.fromRows(
+              context = context,
+              rowMode = FixedFourRowBitmapProvider.RowMode.ONE_ROW,
+              rowTexts = listOf(innerState.row1),
+              fontResId = R.font.minecraft_regular,
+              widthDp = size.width.value,
+              heightDp = size.height.value
+          )
+      }
+  }
     if (!state.deactivated) {
       Box(
         modifier = GlanceModifier

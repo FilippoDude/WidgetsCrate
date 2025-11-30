@@ -179,7 +179,7 @@ class MinecraftSignWidget implements WidgetBase {
     rowsNumber: "rows_number",
   );
 
-  final List<int> possibleRows = [4, 2];
+  final List<int> possibleRows = [4, 3, 2, 1];
   final List<String> backgrounds = [
     "assets/images/widgets_minecraft_sign_background_0.png",
   ];
