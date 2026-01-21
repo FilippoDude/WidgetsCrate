@@ -59,4 +59,8 @@ data class GeneralPollWidgetState(
 ): InnerState
 
 
+@Serializable
+data class CopyclipboardWidgetState(
+    val backgroundId: Int = 0,
+): InnerState
 

@@ -3,6 +3,9 @@
         android:label="Widgets Crate"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-1637515828295968~4840607569"/>
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -25,6 +28,11 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <activity
+            android:name="com.filippodude.widgets_crate.widgets.copyclipboard.widget1.ClipboardActivity"
+            android:exported="false"
+            android:theme="@style/LaunchTheme" />
+            >
 
 
         <!-- Minecraft widget -->
@@ -68,6 +76,15 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/general_poll_small_widget_info" />
         </receiver>
+
+        <receiver android:name=".widgets.copyclipboard.widget1.Widget1Receiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/copypaste_small_widget_info" />
+        </receiver>
+
+
 
 
         <!-- Don't delete the meta-data below.
