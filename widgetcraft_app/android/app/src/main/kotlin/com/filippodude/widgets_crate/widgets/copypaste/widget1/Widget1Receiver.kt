@@ -1,13 +1,13 @@
-package com.filippodude.widgets_crate.widgets.copyclipboard.widget1
+package com.filippodude.widgets_crate.widgets.copypaste.widget1
 
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import com.filippodude.widgets_crate.widgets.base.widget1.BaseWidget1Receiver
-import com.filippodude.widgets_crate.widgets.copyclipboard.WidgetData
-import com.filippodude.widgets_crate.widgets.copyclipboard.getDefaultDatastore
-import com.filippodude.widgets_crate.widgets.copyclipboard.scheduledWorker.WidgetUpdateWorker
+import com.filippodude.widgets_crate.widgets.copypaste.WidgetData
+import com.filippodude.widgets_crate.widgets.copypaste.getDefaultDatastore
+import com.filippodude.widgets_crate.widgets.copypaste.scheduledWorker.WidgetUpdateWorker
 
 class Widget1Receiver : GlanceAppWidgetReceiver() {
     override fun onEnabled(context: Context) {

@@ -29,7 +29,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name="com.filippodude.widgets_crate.widgets.copyclipboard.widget1.ClipboardActivity"
+            android:name="com.filippodude.widgets_crate.widgets.copypaste.widget1.ClipboardActivity"
             android:exported="false"
             android:theme="@style/LaunchTheme" />
             >
@@ -77,7 +77,7 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/general_poll_small_widget_info" />
         </receiver>
 
-        <receiver android:name=".widgets.copyclipboard.widget1.Widget1Receiver" android:exported="true">
+        <receiver android:name=".widgets.copypaste.widget1.Widget1Receiver" android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>

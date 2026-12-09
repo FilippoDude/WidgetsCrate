@@ -1,11 +1,10 @@
-package com.filippodude.widgets_crate.widgets.copyclipboard.widget1
+package com.filippodude.widgets_crate.widgets.copypaste.widget1
 
 import android.content.Context
 import android.content.Intent
 import androidx.glance.GlanceId
 import androidx.glance.action.ActionParameters
 import androidx.glance.appwidget.action.ActionCallback
-import androidx.work.Data
 
 class UpdateCallback : ActionCallback {
     override suspend fun onAction(

@@ -1,12 +1,10 @@
-package com.filippodude.widgets_crate.widgets.copyclipboard.scheduledWorker
+package com.filippodude.widgets_crate.widgets.copypaste.scheduledWorker
 
 import android.content.Context
-import android.util.Log
 import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
-import com.filippodude.widgets_crate.widgets.base.BaseWorkManagerRepository
-import com.filippodude.widgets_crate.widgets.copyclipboard.widget1.Widget1
+import com.filippodude.widgets_crate.widgets.copypaste.widget1.Widget1
 
 class WidgetUpdateWorker(
     context: Context,

@@ -1,4 +1,4 @@
-package com.filippodude.widgets_crate.widgets.copyclipboard.widget1
+package com.filippodude.widgets_crate.widgets.copypaste.widget1
 
 import com.filippodude.widgets_crate.widgets.BaseWidgetState
 import com.filippodude.widgets_crate.R
@@ -17,8 +17,6 @@ import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.ImageProvider
 import androidx.glance.LocalSize
-import androidx.glance.action.ActionParameters
-import androidx.glance.action.actionParametersOf
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.action.actionRunCallback
 import androidx.glance.color.ColorProvider
@@ -29,8 +27,8 @@ import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
 import androidx.glance.text.Text
 import com.filippodude.widgets_crate.widgets.base.widget1.BaseWidget1
-import com.filippodude.widgets_crate.widgets.copyclipboard.WidgetData
-import com.filippodude.widgets_crate.widgets.copyclipboard.WidgetInnerState
+import com.filippodude.widgets_crate.widgets.copypaste.WidgetData
+import com.filippodude.widgets_crate.widgets.copypaste.WidgetInnerState
 
 class Widget1 : GlanceAppWidget() {
   @Composable

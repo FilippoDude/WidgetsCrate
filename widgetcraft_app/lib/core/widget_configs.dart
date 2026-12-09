@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:widgetcraft_app/core/widget_options_pages/copypastePage.dart';
 import 'package:widgetcraft_app/core/widget_options_pages/generalPollPage.dart';
 import 'package:widgetcraft_app/core/widget_options_pages/minecraftServerFetcherPage.dart';
 import 'package:widgetcraft_app/core/widget_options_pages/minecraftSignPage.dart';
@@ -240,6 +241,42 @@ class GeneralPollWidget implements WidgetBase {
   }
 
   GeneralPollWidget();
+}
+
+// Copypaste widget
+class CopypasteChannelKeys {
+  final String backgroundId;
+  CopypasteChannelKeys({required this.backgroundId});
+}
+
+class CopypasteWidget implements WidgetBase {
+  @override
+  final String title = "Copypaste Widget";
+  @override
+  final String previewImagePath =
+      "assets/images/widgets_general_poll_preview.png";
+  @override
+  // UPDATE ON ANDROID
+  final MethodChannel channel = MethodChannel(
+    'com.filippodude.widgets_crate.widgets/copypaste',
+  );
+  @override
+  Enum get subtype => GeneralWidgetSubtype.poll;
+
+  GeneralPollChannelKeys channelKeys = GeneralPollChannelKeys(
+    backgroundId: "background_id",
+  );
+
+  final List<String> backgrounds = [
+    "assets/images/widgets_minecraft_sign_background_0.png",
+  ];
+
+  @override
+  Widget getOptionsPage({int? widgetId}) {
+    return CopypasteWidgetPage(widgetId: widgetId, widgetInstance: this);
+  }
+
+  CopypasteWidget();
 }
 
 // Wrapper class that provides additional info about the class

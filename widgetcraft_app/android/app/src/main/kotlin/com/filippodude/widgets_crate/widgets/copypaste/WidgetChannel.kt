@@ -1,11 +1,11 @@
-package com.filippodude.widgets_crate.widgets.copyclipboard
+package com.filippodude.widgets_crate.widgets.copypaste
 
 import android.content.Context
 import com.filippodude.widgets_crate.services.analytics.WidgetAddAnalytics
 import com.filippodude.widgets_crate.widgets.base.BaseWidgetChannel
-import com.filippodude.widgets_crate.widgets.copyclipboard.scheduledWorker.WidgetUpdateWorker
-import com.filippodude.widgets_crate.widgets.copyclipboard.widget1.Widget1
-import com.filippodude.widgets_crate.widgets.copyclipboard.widget1.Widget1Receiver
+import com.filippodude.widgets_crate.widgets.copypaste.scheduledWorker.WidgetUpdateWorker
+import com.filippodude.widgets_crate.widgets.copypaste.widget1.Widget1
+import com.filippodude.widgets_crate.widgets.copypaste.widget1.Widget1Receiver
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel

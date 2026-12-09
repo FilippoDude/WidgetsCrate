@@ -1,13 +1,12 @@
-package com.filippodude.widgets_crate.widgets.copyclipboard.widget1
+package com.filippodude.widgets_crate.widgets.copypaste.widget1
 
-import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.ClipboardManager
 import android.content.Context
 import android.os.Bundle
 import android.util.Log
-import com.filippodude.widgets_crate.widgets.copyclipboard.api.ClientData
-import com.filippodude.widgets_crate.widgets.copyclipboard.api.ClipboardClient
+import com.filippodude.widgets_crate.widgets.copypaste.api.ClientData
+import com.filippodude.widgets_crate.widgets.copypaste.api.ClipboardClient
 
 class ClipboardActivity : Activity() {
 

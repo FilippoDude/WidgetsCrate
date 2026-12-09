@@ -60,7 +60,8 @@ data class GeneralPollWidgetState(
 
 
 @Serializable
-data class CopyclipboardWidgetState(
+data class CopypasteWidgetState(
     val backgroundId: Int = 0,
+    val jwtToken: String = ""
 ): InnerState
 
